@@ -19,7 +19,8 @@ export default async function BookDetailPage({ params }: { params: Promise<{ id:
   const book = await getBook(id);
   if (!book) notFound();
 
-  const [quotes, tags, links] = await Promise.all([getBookQuotes(id), getTags(), getQuoteTagIds()]);
+  const [quotes, tags] = await Promise.all([getBookQuotes(id), getTags()]);
+  const links = await getQuoteTagIds(quotes.map((q) => q.id));
   const tagName = new Map(tags.map((tag) => [tag.id, tag.name]));
   const tagsForQuote = new Map<string, string[]>();
   for (const link of links) {

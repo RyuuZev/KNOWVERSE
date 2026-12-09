@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { getLang, translator } from "@/lib/lang";
-import { getBooks, getAllQuotes, getDashboardStats } from "@/lib/queries";
+import { getBookTitle, getDashboardStats, getRandomQuote, getRecentBooks } from "@/lib/queries";
 
 export default async function DashboardPage() {
   const lang = await getLang();
   const t = translator(lang);
-  const [stats, books, quotes] = await Promise.all([getDashboardStats(), getBooks(), getAllQuotes()]);
-
-  const featured = quotes.length ? quotes[Math.floor(Math.random() * quotes.length)] : null;
-  const bookTitle = new Map(books.map((b) => [b.id, b.title]));
-  const recent = books.slice(0, 4);
+  const [stats, recent, featured] = await Promise.all([
+    getDashboardStats(),
+    getRecentBooks(4),
+    getRandomQuote()
+  ]);
+  const featuredBook = featured ? await getBookTitle(featured.book_id) : null;
 
   return (
     <>
@@ -71,7 +72,7 @@ export default async function DashboardPage() {
               </div>
               <blockquote>{featured.content}</blockquote>
               <div className="fq-source">
-                {bookTitle.get(featured.book_id) ?? ""}
+                {featuredBook ?? ""}
                 {featured.page != null ? ` · ${t("common.page")} ${featured.page}` : ""}
               </div>
               {featured.explanation ? <div className="fq-expl">{featured.explanation}</div> : null}

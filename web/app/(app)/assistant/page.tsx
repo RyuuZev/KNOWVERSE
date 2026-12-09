@@ -1,6 +1,6 @@
 import { Icon } from "@/lib/icons";
 import { getLang, translator } from "@/lib/lang";
-import { searchRecords, getBooks } from "@/lib/queries";
+import { searchRecords, getBookTitles } from "@/lib/queries";
 
 export default async function AssistantPage({
   searchParams
@@ -12,9 +12,8 @@ export default async function AssistantPage({
   const sp = await searchParams;
   const query = (sp.q ?? "").trim();
 
-  const books = await getBooks();
-  const bookTitle = new Map(books.map((b) => [b.id, b.title]));
   const result = query ? await searchRecords(query) : { books: [], quotes: [] };
+  const bookTitle = await getBookTitles([...new Set(result.quotes.map((q) => q.book_id))]);
 
   const suggestions = [t("asst.sugg1"), t("asst.sugg2"), t("asst.sugg3"), t("asst.sugg4")];
 

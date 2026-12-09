@@ -375,3 +375,58 @@ npm run dev
   Akun uji dihapus.
 - `npx tsc --noEmit` bersih, `next build` sukses (14,1 s).
 - `next start` (mode produksi): `/login` stabil 146–204 ms vs 600–900 ms sebelumnya.
+## 2026-12-09 (lanjutan 2) - Hapus tag/koneksi, pagination, git init
+
+### Fitur
+
+- `git init` + commit awal (`7650ed3`), `.gitignore` akar repo: node_modules,
+  `.next`, `*.log`, `web/shots/`, `.env*.local`, `*.tsbuildinfo`.
+- Hapus tag: tombol ikon di tiap `tag-card` (`ConfirmButton` + `deleteTag` yang
+  sudah ada). Layout card diubah jadi wrapper relatif + tombol absolut; `Link`
+  lama jadi `.tag-card-main` supaya klik kartu tidak memicu hapus.
+- Hapus koneksi: `deleteConnection` di `quotes/actions.ts` + tombol di
+  `/connections` (konfirmasi `conn.deleteConfirm`, EN/ID).
+
+### Pagination
+
+- `lib/queries.ts`: `Paged<T>`, `PER_PAGE = 24`, `getBooksPage`,
+  `getQuotesPage({ page, tag, q })`, `getConnectionsPage`. Filter tag kini
+  di server (`getTaggedQuoteIds` -> `in("id", ids)`), pencarian pakai
+  `or(content.ilike, explanation.ilike)` - sebelumnya filter/pencarian terjadi di
+  JS atas seluruh baris.
+- Halaman `/books`, `/quotes`, `/connections` membaca `?page=` dan merender
+  `components/Pager.tsx` (Link biasa, tombol disabled saat ujung).
+- Dashboard: `getBooks()`/`getAllQuotes()` diganti `getRecentBooks(4)` +
+  `getRandomQuote()` (offset acak, 1 baris) + `getBookTitle`. Sebelumnya seluruh
+  perpustakaan ditarik hanya untuk 1 kutipan unggulan dan 4 kartu.
+- `/assistant` hanya mengambil judul untuk kutipan hasil pencarian
+  (`getBookTitles`), bukan semua buku.
+- Detail buku: `getQuoteTagIds(quoteIds)` dibatasi ke kutipan buku itu.
+- `getBooks()`, `getAllQuotes()`, `getConnections()` dihapus (tidak ada pemakai).
+
+### Catatan
+
+- `getQuoteOptions(limit = 1000)` untuk dropdown koneksi sengaja dibatasi 1000
+  kutipan terbaru (`ponytail:` di kode); ganti ke pencarian saat melewati itu.
+- Input pencarian kutipan membersihkan `,()*%` agar sintaks `or()` PostgREST tidak
+  rusak.
+
+### Verifikasi
+
+- `scripts/check-pager.js` (API nyata, akun sekali pakai): 30 buku -> halaman 1 =
+  24 baris, halaman 2 = 6 baris, `count=exact` = 30, `pages` = 2; filter tag
+  `in()` mengembalikan 5/5.
+- `scripts/check-pager-ui.js` (Playwright, produksi `next start`, akun sekali
+  pakai, 26 buku): pager "Page 1 of 2" tampil, 24 -> 2 kartu; filter
+  `/quotes?tag=uicheck` = 3 kutipan; hapus tag -> 0 kartu, hapus koneksi ->
+  0 kartu, DB 0/0; 0 console error.
+- `npx tsc --noEmit` bersih, `next build` sukses, `/login` produksi HTTP 200.
+- Akun uji dihapus (`auth.users` bersih).
+
+### Jebakan yang ditemukan
+
+- `next start` menyajikan aset basi bila `.next` dibangun ulang selagi server
+  lama masih hidup (CSS/chunk 400, halaman jatuh ke error boundary). Hentikan
+  proses port 3100 lalu hapus `.next` sebelum `npm run build`.
+- RLS `quote_tags` mewajibkan `user_id` di insert; menyisipkan hanya
+  `(quote_id, tag_id)` gagal `42501` walau `quote_id` milik user.

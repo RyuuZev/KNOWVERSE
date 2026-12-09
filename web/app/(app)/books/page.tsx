@@ -1,16 +1,22 @@
 import Link from "next/link";
 import { getLang, translator } from "@/lib/lang";
-import { getBooks, getAllQuotes } from "@/lib/queries";
+import { getBooksPage, getQuoteCountsByBook } from "@/lib/queries";
 import { BookCover } from "@/components/BookCover";
 import { BookForm } from "@/components/BookForm";
+import { Pager } from "@/components/Pager";
 
-export default async function BooksPage() {
+export default async function BooksPage({
+  searchParams
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const lang = await getLang();
   const t = translator(lang);
-  const [books, quotes] = await Promise.all([getBooks(), getAllQuotes()]);
+  const sp = await searchParams;
+  const page = Number(sp.page) || 1;
 
-  const counts = new Map<string, number>();
-  for (const q of quotes) counts.set(q.book_id, (counts.get(q.book_id) ?? 0) + 1);
+  const books = await getBooksPage(page);
+  const counts = await getQuoteCountsByBook(books.rows.map((b) => b.id));
 
   const labels = {
     title: t("bf.title"),
@@ -29,7 +35,7 @@ export default async function BooksPage() {
     <>
       <div className="section-head">
         <div>
-          <h2>{t("books.count", { n: books.length })}</h2>
+          <h2>{t("books.count", { n: books.total })}</h2>
           <div className="sub">{t("books.sub")}</div>
         </div>
       </div>
@@ -43,13 +49,13 @@ export default async function BooksPage() {
         </div>
       </details>
 
-      {books.length === 0 ? (
+      {books.rows.length === 0 ? (
         <div className="empty">
           <h3>{t("books.empty")}</h3>
         </div>
       ) : (
         <div className="book-grid">
-          {books.map((b) => {
+          {books.rows.map((b) => {
             const n = counts.get(b.id) ?? 0;
             return (
               <Link key={b.id} className="book-card" href={`/books/${b.id}`}>
@@ -74,6 +80,13 @@ export default async function BooksPage() {
           })}
         </div>
       )}
+
+      <Pager
+        page={books.page}
+        pages={books.pages}
+        basePath="/books"
+        labels={{ prev: t("common.prev"), next: t("common.next"), of: t("common.pageOf", { p: books.page, n: books.pages }) }}
+      />
     </>
   );
 }

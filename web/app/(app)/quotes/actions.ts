@@ -209,3 +209,11 @@ export async function createConnection(_prev: FormState, formData: FormData): Pr
   revalidatePath("/connections");
   return { ok: "Connection saved." };
 }
+
+export async function deleteConnection(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const id = String(formData.get("id") ?? "");
+  if (!id) return;
+  await supabase.from("connections").delete().eq("id", id);
+  revalidatePath("/connections");
+}

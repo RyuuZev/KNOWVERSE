@@ -1,17 +1,31 @@
 import Link from "next/link";
 import { Icon } from "@/lib/icons";
 import { getLang, translator } from "@/lib/lang";
-import { getBooks, getConnections, getAllQuotes } from "@/lib/queries";
-import { flagConnection } from "@/app/(app)/quotes/actions";
+import { getBookTitles, getConnectionsPage, getQuoteOptions, getQuotesByIds } from "@/lib/queries";
+import { flagConnection, deleteConnection } from "@/app/(app)/quotes/actions";
 import { ConnectionForm } from "@/components/ConnectionForm";
+import { ConfirmButton } from "@/components/ConfirmButton";
+import { Pager } from "@/components/Pager";
 
-export default async function ConnectionsPage() {
+export default async function ConnectionsPage({
+  searchParams
+}: {
+  searchParams: Promise<{ page?: string }>;
+}) {
   const lang = await getLang();
   const t = translator(lang);
-  const [connections, quotes, books] = await Promise.all([getConnections(), getAllQuotes(), getBooks()]);
+  const sp = await searchParams;
+  const page = Number(sp.page) || 1;
 
-  const quoteById = new Map(quotes.map((q) => [q.id, q]));
-  const bookTitle = new Map(books.map((b) => [b.id, b.title]));
+  const [connections, pickable] = await Promise.all([getConnectionsPage(page), getQuoteOptions()]);
+  const pageQuotes = await getQuotesByIds([
+    ...new Set(connections.rows.flatMap((c) => [c.quote_a, c.quote_b]))
+  ]);
+  const bookTitle = await getBookTitles([
+    ...new Set([...pageQuotes.map((q) => q.book_id), ...pickable.map((q) => q.book_id)])
+  ]);
+
+  const quoteById = new Map(pageQuotes.map((q) => [q.id, q]));
 
   function label(quoteId: string) {
     const q = quoteById.get(quoteId);
@@ -39,7 +53,10 @@ export default async function ConnectionsPage() {
       </div>
 
       <ConnectionForm
-        options={quotes.map((q) => ({ id: q.id, label: label(q.id) }))}
+        options={pickable.map((q) => ({
+          id: q.id,
+          label: `${bookTitle.get(q.book_id) ?? ""} #${String(q.quote_no).padStart(2, "0")}`
+        }))}
         labels={{
           pickA: t("conn.pickA"),
           pickB: t("conn.pickB"),
@@ -52,18 +69,18 @@ export default async function ConnectionsPage() {
       <div className="section-head">
         <div>
           <h2>{t("conn.suggested")}</h2>
-          <div className="sub">{t("conn.candidates", { n: connections.length })}</div>
+          <div className="sub">{t("conn.candidates", { n: connections.total })}</div>
         </div>
       </div>
 
-      {connections.length === 0 ? (
+      {connections.rows.length === 0 ? (
         <div className="empty">
           <h3>{t("conn.empty")}</h3>
           <p>{t("conn.sub")}</p>
         </div>
       ) : (
         <div className="conn-panel">
-          {connections.map((c) => (
+          {connections.rows.map((c) => (
             <div key={c.id} className="conn-card">
               <div className="conn-pair">
                 <span className="dot" />
@@ -90,11 +107,29 @@ export default async function ConnectionsPage() {
                     {c.flagged ? t("conn.unflag") : t("conn.flag")}
                   </button>
                 </form>
+                <form action={deleteConnection}>
+                  <input type="hidden" name="id" value={c.id} />
+                  <ConfirmButton className="link-quiet" message={t("conn.deleteConfirm")}>
+                    <Icon name="trash" style={{ width: 14, height: 14 }} />
+                    {t("common.delete")}
+                  </ConfirmButton>
+                </form>
               </div>
             </div>
           ))}
         </div>
       )}
+
+      <Pager
+        page={connections.page}
+        pages={connections.pages}
+        basePath="/connections"
+        labels={{
+          prev: t("common.prev"),
+          next: t("common.next"),
+          of: t("common.pageOf", { p: connections.page, n: connections.pages })
+        }}
+      />
     </>
   );
 }

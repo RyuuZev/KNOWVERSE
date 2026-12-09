@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { getLang, translator } from "@/lib/lang";
 import { getTags, getQuoteTagIds } from "@/lib/queries";
+import { Icon } from "@/lib/icons";
 import { TagForm } from "@/components/TagForm";
+import { ConfirmButton } from "@/components/ConfirmButton";
+import { deleteTag } from "./actions";
 
 export default async function TagsPage() {
   const lang = await getLang();
@@ -29,18 +32,30 @@ export default async function TagsPage() {
         {tags.map((tag) => {
           const c = counts.get(tag.id) ?? 0;
           return (
-            <Link key={tag.id} className="tag-card" href={`/quotes?tag=${encodeURIComponent(tag.name)}`}>
-              <div className="tag-name">
-                <span className="hash">#</span>
-                {tag.name}
-              </div>
-              <div className="tag-count">
-                {c} {c === 1 ? t("common.quote") : t("common.quotes")}
-              </div>
-              <div className="tag-bar">
-                <span style={{ width: `${Math.round((c / max) * 100)}%` }} />
-              </div>
-            </Link>
+            <div key={tag.id} className="tag-card">
+              <Link className="tag-card-main" href={`/quotes?tag=${encodeURIComponent(tag.name)}`}>
+                <div className="tag-name">
+                  <span className="hash">#</span>
+                  {tag.name}
+                </div>
+                <div className="tag-count">
+                  {c} {c === 1 ? t("common.quote") : t("common.quotes")}
+                </div>
+                <div className="tag-bar">
+                  <span style={{ width: `${Math.round((c / max) * 100)}%` }} />
+                </div>
+              </Link>
+              <form action={deleteTag}>
+                <input type="hidden" name="id" value={tag.id} />
+                <ConfirmButton
+                  className="icon-btn"
+                  message={t("tags.deleteConfirm")}
+                  title={t("common.delete")}
+                >
+                  <Icon name="trash" />
+                </ConfirmButton>
+              </form>
+            </div>
           );
         })}
       </div>
