@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
+import { rateLimit } from "@/lib/ratelimit";
 
 export type AuthState = { error?: string; ok?: string };
 
@@ -13,10 +14,20 @@ async function siteUrl() {
   return `${proto}://${host}`;
 }
 
+async function ip() {
+  const h = await headers();
+  return (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "local").trim();
+}
+
+const TOO_MANY = "Too many attempts. Wait a minute and try again.";
+
 export async function signInWithPassword(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "Email and password are required." };
+
+  // 10 sign-in attempts per IP per minute; GoTrue has its own limits behind this.
+  if (!rateLimit(`login:${await ip()}`, 10, 60_000).ok) return { error: TOO_MANY };
 
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -29,6 +40,8 @@ export async function signUpWithPassword(_prev: AuthState, formData: FormData): 
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "Email and password are required." };
   if (password.length < 8) return { error: "Use at least 8 characters for the password." };
+
+  if (!rateLimit(`signup:${await ip()}`, 5, 60 * 60_000).ok) return { error: TOO_MANY };
 
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
@@ -54,6 +67,7 @@ export async function signInWithGoogle(): Promise<void> {
 export async function sendMagicLink(_prev: AuthState, formData: FormData): Promise<AuthState> {
   const email = String(formData.get("email") ?? "").trim();
   if (!email) return { error: "Email is required." };
+  if (!rateLimit(`magic:${await ip()}`, 5, 15 * 60_000).ok) return { error: TOO_MANY };
   const supabase = await createClient();
   const { error } = await supabase.auth.signInWithOtp({
     email,

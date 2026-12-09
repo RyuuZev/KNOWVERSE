@@ -430,3 +430,38 @@ npm run dev
   proses port 3100 lalu hapus `.next` sebelum `npm run build`.
 - RLS `quote_tags` mewajibkan `user_id` di insert; menyisipkan hanya
   `(quote_id, tag_id)` gagal `42501` walau `quote_id` milik user.
+
+## 2026-12-09 (lanjutan 3) - Security headers + rate limit
+
+### Perubahan
+
+- `next.config.mjs`: `headers()` untuk semua rute - CSP (`default-src 'self'`,
+  `frame-ancestors 'none'`, `object-src 'none'`, `form-action 'self'`), plus
+  `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`,
+  `Permissions-Policy`, `HSTS`. `poweredByHeader: false`.
+  - CSP mengizinkan `fonts.googleapis.com` (CSS) dan `fonts.gstatic.com` (font),
+    `connect-src` ke `*.supabase.co` (REST + WSS).
+  - `script-src` masih `'unsafe-inline'`: bootstrap/hydration Next butuh inline
+    script. Naikkan ke nonce (`headers()` + `x-nonce`) saat mau lebih ketat.
+- `lib/ratelimit.ts`: fixed-window in-memory (`Map`), tanpa dependensi.
+  - `/api/search`: 60/menit per user; `q` > 120 karakter ditolak 413 dulu,
+    lalu limiter (429 + `Retry-After`).
+  - Login: 10 percobaan/menit per IP; signup 5/jam; magic link 5/15 menit.
+    Ini lapisan tambahan di depan rate limit GoTrue.
+- Pesan error rate limit memakai teks Inggris (action tidak punya akses
+  translator; UI tetap menampilkannya apa adanya).
+
+### Batasan
+
+- Limiter per-instance: reset saat deploy/restart dan tidak berbagi antar replika.
+  Ganti ke Upstash/Redis bila jalan >1 instance (`ponytail:` di `lib/ratelimit.ts`).
+
+### Verifikasi
+
+- `scripts/check-security.js` (produksi `next start`):
+  - header lengkap, `x-powered-by` hilang;
+  - `/api/search`: 60x 200 lalu 429 `Retry-After: 50`; `q` 200 karakter -> 413;
+  - login: percobaan password salah ke-9 (setelah sisa counter run sebelumnya)
+    menampilkan "Too many attempts";
+  - browser nyata: 0 pelanggaran CSP, font Google tetap termuat, halaman render.
+- `npx tsc --noEmit` bersih, `next build` sukses. Akun uji dihapus.
