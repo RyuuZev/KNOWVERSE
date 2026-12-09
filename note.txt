@@ -1,0 +1,7 @@
+projek GitHub https://github.com/RyuuZev/KNOWVERSE
+
+README Bahasa EN dan ID, EN Utama
+
+Setiap progress baru dirangkum dalam PROGRESS.md
+Ini supaya memberi konteks ke AI apa aja yang sudah dibuat
+Lakukan INDEXING PROJEK setelah menulis progress

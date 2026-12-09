@@ -1,0 +1,377 @@
+# Knowverse — Progress Log
+
+Dokumen ini mencatat progress nyata di repo, supaya sesi AI berikutnya punya konteks
+tanpa harus menebak dari kode. Versi produk & desain tetap merujuk ke dokumen konsep.
+
+---
+
+## 2026-11-08 — Prototype front-end v0.1
+
+**Status:** selesai dan terverifikasi di browser (desktop + mobile). Front-end statis,
+belum tersambung backend.
+
+### Yang dibuat
+
+- `index.html` — landing page publik (logged-out dan logged-in state) + app shell
+  (sidebar, topbar, global search, theme toggle).
+- `css/styles.css` — design system lengkap: token warna dark/light, tipografi
+  Plus Jakarta Sans + Source Serif 4, komponen (card, modal, form, graph, chat),
+  responsive breakpoint 1040 / 820 / 540 px.
+- `js/data.js` — data ilustratif: 8 buku, 14 quotes, 12 tags, 9 connections, dan
+  jawaban contoh untuk AI Assistant.
+- `js/app.js` — seluruh logika prototype:
+  - Hash routing: `/`, `/dashboard`, `/books`, `/books/:id`, `/quotes`,
+    `/connections`, `/assistant`, `/tags`.
+  - Auth Google **simulasi** (modal + localStorage); sign out kembali ke landing.
+  - Landing berubah menjadi `Go to Dashboard` saat sudah "login".
+  - Dashboard: featured quote, statistik, discovery (intelligent/random/guided),
+    “Quietly forgotten”, random quote modal.
+  - My Books: grid cover editorial, tambah buku (Metadata Only / Full Book Upload),
+    lookup ISBN simulasi, dropzone file, edit metadata.
+  - Book detail: metadata, daftar quotes, tombol reader hanya bila `driveFileId` ada.
+  - Quotes: create/edit/delete, penomoran otomatis `Quote #NN` (tidak berubah saat
+    edit/reorder), visibility private/public, tags, filter per tag.
+  - **Drag-and-drop urutan quote** per buku, disimpan di `state.orders`, plus
+    “Reset to page order”. Urutan default = page number ascending, fallback quoteNo.
+  - Reader simulasi: seleksi teks → tombol “Save selection as Quote” → form terisi.
+  - Connections: force-layout graph SVG (node draggable, klik untuk inspeksi),
+    panel alasan relasi, flag koneksi tidak akurat, daftar saran koneksi.
+  - AI Assistant: chat dengan indikator “Grounded in your records”, kartu sitasi
+    quote + buku + halaman, suggestion chips.
+  - Global search non-AI (buku, quote, halaman, tag, explanation), shortcut `/`.
+  - Theme dark/light persisten, ikon toggle sinkron di sidebar dan topbar.
+  - Modal generik, toast, keyboard Escape, akses keyboard untuk item discovery.
+- `README.md` — dokumentasi EN (utama) + ringkasan ID.
+- `PROGRESS.md` — dokumen ini.
+
+### Keputusan implementasi prototype
+
+- Tanpa dependency/build tool agar mudah dibuka dan direview.
+- Persistensi hanya `localStorage`:
+  - `kv_proto_v1` — books, quotes, tags, connections, orders, flagged.
+  - `kv_auth_v1` — status login simulasi.
+  - `kv_theme_v1` — tema aktif.
+- Quote number dan display order dipisah persis seperti konsep: `quoteNo` tetap,
+  `orders[bookId]` hanya mengatur tampilan.
+- Semua data demo ditandai jelas sebagai ilustratif; tidak ada klaim terhubung
+  Supabase/Drive/AI.
+
+### Verifikasi yang sudah dilakukan
+
+- Dicek dengan Playwright (Chromium) pada 1440×950 dan 390×844:
+  landing, dashboard, books, book detail, quotes, connections, assistant, tags,
+  modal quote, modal add book, reader, light/dark, mobile.
+- Tidak ada console error / page error.
+- Skenario interaksi lolos:
+  - Tambah quote → nomor lanjut (`Quote #04`).
+  - Drag reorder → `orders.b1` tersimpan; reset → `orders` kosong.
+  - Search “money” → hasil buku/quote/tag tampil.
+  - Lookup ISBN → metadata terisi dan buku baru tersimpan (8 → 9).
+  - Reader selection → tombol simpan aktif, konten quote terisi.
+  - Theme toggle → `data-theme` berubah; sign out → landing tampil.
+
+### Belum dikerjakan / next step
+
+- Implementasi Next.js + Supabase (schema, RLS, Google Auth) sesuai konsep.
+- Google Drive OAuth nyata + penyimpanan file di `Knowverse/Books`.
+- Reader PDF/EPUB nyata dan format source-location yang stabil.
+- AI provider, embedding/retrieval, dan grounded answer pipeline.
+- Public profile/Bookshelf dan kontrol publish.
+- Aturan final penomoran setelah delete, serta edge case ordering.
+- Ganti sample data dengan data pengguna; hapus label prototype bila backend siap.
+
+### Cara menjalankan
+
+```bash
+python -m http.server 4173
+```
+
+Buka <http://localhost:4173>. Reset data: hapus `kv_proto_v1`, `kv_auth_v1`,
+`kv_theme_v1`, `kv_lang_v1` dari localStorage lalu reload.
+
+---
+
+## 2026-11-09 — Antarmuka dwibahasa (EN/ID)
+
+**Status:** selesai dan terverifikasi di browser (desktop + mobile), tanpa console error.
+
+### Yang dibuat
+
+- `js/i18n.js` — kamus antarmuka `window.KV_I18N` untuk EN (utama) dan ID, dengan
+  kunci datar per area (`landing.*`, `auth.*`, `nav.*`, `page.*`, `dash.*`, `books.*`,
+  `book.*`, `quotes.*`, `quote.*`, `tags.*`, `conn.*`, `asst.*`, `search.*`, `qf.*`,
+  `bf.*`, `reader.*`, `random.*`, `toast.*`, `lang.*`).
+- `index.html` — atribut `data-i18n`, `data-i18n-ph`, `data-i18n-aria` pada teks
+  statis; landing nav dan hero actions dirender ulang oleh JS; language switch di
+  sidebar (`#lang-switch`) dan di landing nav; `js/i18n.js` dimuat sebelum data/app.
+- `css/styles.css` — komponen `.lang-switch` (pill EN/ID) yang konsisten dengan tema.
+- `js/app.js`:
+  - Helper `t(key, vars)`, `L(obj, field)`, `qCount(n)`, `bCount(n)`,
+    `langSwitchHTML()`, `applyStaticI18n()`, dan `setLang(next)`.
+  - Seluruh teks tampilan (landing, auth, dashboard, books, book detail, quotes,
+    tags, connections, inspector, assistant, search, modal quote/book, reader,
+    random quote, toast, judul halaman) memakai kamus.
+  - Bahasa awal mengikuti `navigator.language` (`id*` → Indonesia), lalu disimpan di
+    `kv_lang_v1`; mengganti bahasa mereset percakapan assistant dan render ulang.
+- `js/data.js` — field terjemahan `genre_id`, `description_id`, `explanation_id`,
+  `reason_id`, `intro_id`, `close_id`, plus kata kunci Indonesia pada `match`
+  assistant. Kutipan, judul/penulis buku, dan nama tag sengaja tidak diterjemahkan.
+- `README.md` — bagian bahasa (EN) + ringkasan bahasa (ID) dan struktur file diperbarui.
+
+### Verifikasi yang sudah dilakukan
+
+- Playwright (Chromium) 1440×950 dan 390×844, EN lalu ID:
+  - Label dashboard, nav, theme, judul halaman, jumlah buku.
+  - Deskripsi buku dan interpretasi kutipan tampil dalam bahasa Indonesia.
+  - Alasan koneksi, label suggestion assistant, badge “Berpijak pada catatanmu”,
+    balasan assistant (intro/close) dalam bahasa Indonesia.
+  - Placeholder pencarian, `html[lang]`, dan persistensi bahasa setelah reload.
+  - Language switch di landing (EN ↔ ID) dan sidebar; layout mobile tetap rapi.
+- Regression interaksi lama tetap lolos: tambah quote, drag reorder + reset, search,
+  lookup ISBN, reader selection, theme toggle, sign out.
+- Tidak ada console error / page error.
+
+### Catatan implementasi
+
+- Teks antarmuka memakai `textContent`/`innerHTML` dari kamus; tidak ada dependensi i18n
+  eksternal.
+- Untuk bahasa baru, tambahkan blok bahasa di `js/i18n.js` dan field `*_id`-style di
+  `js/data.js`; `setLang()` sudah membatasi pilihan ke `en`/`id`.
+- Edit konten peka bahasa: saat mengedit quote/buku contoh dalam mode ID, perubahan
+  disimpan ke `explanation_id` / `description_id` / `genre_id` sehingga versi EN tidak
+  tertimpa (dan sebaliknya).
+- Global search mencakup field terjemahan (`*_id`), jadi pencarian Indonesia menemukan
+  deskripsi/interpretasi versi Indonesia.
+- `<title>`, `<meta name="description">`, dan aria-label navigasi/tema ikut berganti
+  bahasa; layout landing, sidebar, dan form tetap rapi di 390 px pada kedua tema.
+
+---
+
+## 2026-11-09 — Aplikasi web Next.js + Supabase (fondasi)
+
+**Status:** fondasi end-to-end selesai; typecheck + build lolos, halaman publik
+terverifikasi di browser. CRUD butuh proyek Supabase nyata (belum tersambung dari sesi
+ini) untuk uji end-to-end.
+
+### Yang dibuat
+
+- Folder `web/` berisi aplikasi **Next.js 15 (App Router, TypeScript)** tanpa
+  build-tool tambahan; prototype statis di root tetap utuh sebagai referensi.
+- **Supabase (`@supabase/ssr` + `@supabase/supabase-js`)**:
+  - `lib/supabase/server.ts`, `client.ts`, `middleware.ts` (refresh sesi), `lib/supabase/database.types.ts`.
+  - `supabase/migrations/20261109000000_init.sql`: tabel `profiles`, `books`,
+    `quotes`, `tags`, `quote_tags`, `connections`; indeks; trigger `updated_at`;
+    trigger `assign_quote_number` (nomor simpan tetap + `display_order` terpisah);
+    trigger pembuatan profil dari `auth.users`; **RLS di semua tabel** dengan pola
+    `auth.uid() = user_id` dan `WITH CHECK`, plus validasi kepemilikan buku untuk
+    quotes/quote_tags/connections; grant eksplisit ke role `authenticated`.
+- **Auth**: halaman `/login` (email + kata sandi, magic link, Google OAuth),
+  route `/auth/callback` (exchange code), sign out via server action; sesi dijaga
+  middleware.
+- **UI aplikasi** di route group `(app)` dengan `layout` tersendiri (sidebar, topbar,
+  search, lang/theme) memakai design system prototype (`app/globals.css`):
+  - `/dashboard` (statistik, featured quote, buku terbaru)
+  - `/books` (daftar + tambah), `/books/[id]` (detail, edit/hapus, tas urutan kutipan)
+  - `/quotes` (semua kutipan, filter tag, edit inline)
+  - `/tags` (buat/hapus, jumlah kutipan)
+  - `/connections` (daftar saran, flag)
+  - `/assistant` (retrieval kata kunci + sitasi; pengganti sementara AI)
+  - `/api/search` untuk pencarian topbar
+- **i18n**: kamus prototype dipakai ulang (`lib/i18n.ts` digenerate dari `js/i18n.js`)
+  ditambah `lib/i18n.extra.ts`; bahasa berbasis cookie `kv_lang`, tema cookie `kv_theme`.
+- `web/.env.example`, `web/.gitignore`, `web/package.json` (versi di-pin + lockfile).
+- `web/supabase/README.md`: panduan setup (env, `supabase db push` / SQL editor,
+  provider Google, checklist keamanan, kueri verifikasi CRUD).
+- Menyesuaikan perubahan Supabase terbaru (changelog): tabel baru di `public` tidak lagi
+  otomatis terekspos ke Data API, jadi migrasi menyertakan `GRANT` eksplisit ke role
+  `authenticated`; middleware juga mengirim `Cache-Control: private, no-store` pada
+  respons auth agar cookie refresh tidak ter-cache.
+
+### Verifikasi yang sudah dilakukan
+
+- `npm run typecheck` (`tsc --noEmit`) bersih.
+- `next build` sukses (13 route).
+- Playwright (Chromium) terhadap `next start` tanpa env Supabase:
+  landing EN/ID via cookie, halaman `/login`, dan notice konfigurasi di route `(app)` —
+  tanpa console/page error. Screenshot di `web/shots/`.
+
+### Belum dikerjakan / next step
+
+- Hubungkan proyek Supabase nyata, terapkan migrasi, lalu jalankan `get_advisors`
+  (RLS/seguritas) dan uji CRUD end-to-end (signup → buku → kutipan → tag → koneksi).
+- Editor konflik/edge case: urutan drag penuh (kini tombol naik/turun), nomor setelah
+  hapus, kutipan tanpa halaman.
+- Google Drive OAuth + penyimpanan file, reader PDF/EPUB, dan AI grounded pipeline.
+- Public bookshelf/publish, serta pembuatan halaman 404/`not-found` kustom.
+
+### Cara menjalankan
+
+```bash
+cd web
+cp .env.example .env.local
+npm install
+npm run dev
+```
+
+## 2026-11-18 - Supabase tersambung + skema diterapkan
+
+### Yang dikerjakan
+
+- MCP Supabase remote (`https://mcp.supabase.com/mcp`) ditambahkan ke config global
+  opencode, lalu diautentikasi lewat OAuth.
+- Project Supabase baru dibuat: `KNOWVERSE` (ref `okprjkgmpvagymbrbzns`, region
+  ap-southeast-1, biaya $0/bulan).
+- Migrasi `web/supabase/migrations/20261109000000_init.sql` diperbaiki:
+  `revoke execute on function public.assign_quote_number()` dipindah setelah fungsi
+  dibuat (sebelumnya migrasi gagal karena fungsinya belum ada), revoke juga
+  menyasar role `anon` dan `authenticated`, serta menambah index penutup FK
+  `quote_tags_tag_id_idx` dan `connections_quote_b_idx`.
+- `web/.env.local` diisi URL project + publishable key (`sb_publishable_...`).
+
+### Verifikasi yang sudah dilakukan
+
+- Advisor keamanan: 0 temuan. Advisor performa: hanya `unused_index` (wajar, DB baru).
+- Uji RLS dengan dua user simulasi: user A membuat buku + 3 kutipan + tag + koneksi;
+  `display_order` kutipan pertama diubah ke 99 sementara `quote_no` tetap 1,2,3;
+  user B melihat 0 baris milik A (hanya profilnya sendiri) dan insert kutipan ke buku
+  A ditolak `42501 row-level security`; data uji dihapus sampai bersih.
+- Data API: keenam tabel (`profiles`, `books`, `tags`, `quotes`, `quote_tags`,
+  `connections`) merespons `200 []` untuk anon — tabel terekspos dan RLS menahan data.
+- `tsc --noEmit` bersih dan `next build` sukses dengan `.env.local` asli (13 route).
+
+### Belum dikerjakan / next step
+
+- Dashboard Supabase: aktifkan provider Google, set Site URL + redirect allowlist
+  (`http://localhost:3000/auth/callback`), dan konfigurasi SMTP untuk email auth.
+- Uji signup/login nyata di browser, lalu alur CRUD lewat UI.
+- Editor konflik/edge case: urutan drag penuh, nomor setelah hapus, kutipan tanpa halaman.
+- Google Drive OAuth + penyimpanan file, reader PDF/EPUB, dan AI grounded pipeline.
+
+## 2026-11-18 (lanjutan) - Uji auth + CRUD lewat API nyata
+
+### Catatan akses
+
+- Token OAuth MCP Supabase ternyata bisa dipakai ke Management API
+  (`api.supabase.com`) untuk `projects:read/write`, `database:*`, dan `secrets:read`
+  (bisa reveal API keys), **tetapi tidak punya scope `auth_config_read/write`** — jadi
+  site URL, redirect allowlist, provider OAuth, dan SMTP tidak bisa diubah lewat API
+  dengan token ini; tetap harus dari dashboard atau PAT.
+- Insert manual ke `auth.users` membuat login password gagal (`500 Database error
+  querying schema`). Jalur benar: GoTrue Admin API
+  (`POST /auth/v1/admin/users` dengan service_role key). Ini yang dipakai untuk uji.
+
+### Verifikasi yang sudah dilakukan
+
+- Login email/password lewat `POST /auth/v1/token?grant_type=password` sukses.
+- Trigger `handle_new_user()` membuat profil otomatis (`display_name` = prefix email).
+- CRUD lewat REST dengan JWT user: insert buku sukses, 3 kutipan mendapat
+  `quote_no` 1,2,3 otomatis, `PATCH display_order = 42` tidak mengubah `quote_no`,
+  dan `updated_at` ter-update oleh trigger.
+- Insert dengan `user_id` milik user lain ditolak RLS.
+- Data uji dihapus lewat Admin API; `auth.users`, `profiles`, `books`, `quotes` kembali 0.
+
+## 2026-11-18 (lanjutan 2) - URL auth disetel + E2E via API### Yang dikerjakan
+
+- `uri_allow_list` project diisi lewat Management API (PAT):
+  `http://localhost:3000`, `http://localhost:3000/**`, `http://127.0.0.1:3000`,
+  `http://127.0.0.1:3000/**`. `site_url` sudah `http://localhost:3000`.
+- `mailer_autoconfirm` awalnya dibiarkan `false`, lalu dinyalakan (`true`) setelah
+  signup terbukti gagal dengan `429 over_email_send_rate_limit` — khusus development,
+  harus dikembalikan `false` + SMTP saat produksi.
+
+### Verifikasi yang sudah dilakukan
+
+- Membuat user lewat GoTrue Admin API (`POST /auth/v1/admin/users`) sukses; login
+  email/password lewat `POST /auth/v1/token?grant_type=password` sukses (JWT 3600 detik).
+- Trigger `handle_new_user()` membuat profil otomatis.
+- CRUD lewat REST + JWT user: buku dibuat, 3 kutipan mendapat `quote_no` 1,2,3,
+  `PATCH display_order = 77` tidak mengubah `quote_no`, tag + `quote_tags` + `connections`
+  berhasil, insert dengan `user_id` orang lain ditolak (HTTP 403).
+- Anon tanpa token: `[]` untuk `books` dan `quotes` (tidak ada kebocoran).
+- Semua data uji dihapus; seluruh tabel kembali 0 baris.
+- Setelah `mailer_autoconfirm = true`: `POST /auth/v1/signup` sukses tanpa kirim email,
+  user langsung `email_confirmed_at` terisi dan sesi (JWT) langsung terbit; profil
+  otomatis dibuat. User uji lalu dihapus, `auth.users`/`profiles` kembali 0.
+
+### Temuan penting
+
+- `POST /auth/v1/signup` sempat `429 over_email_send_rate_limit` karena konfirmasi email
+  aktif tanpa SMTP; diatasi dengan `mailer_autoconfirm = true` (dev). Untuk produksi:
+  kembalikan `false` dan set SMTP.
+- Domain email `.test` ditolak GoTrue (`email_address_invalid`); pakai domain ber-MX
+  untuk akun uji.
+- Token OAuth MCP tidak punya scope `auth_config_write`; PAT diperlukan untuk mengubah
+  setting Auth lewat API.
+
+## 2026-11-19 - Uji alur UI + form koneksi
+
+### Yang dibuat
+
+- `components/ConnectionForm.tsx`: form (dua dropdown kutipan + alasan) memakai
+  `useActionState` ke server action baru `createConnection`.
+- `createConnection` di `app/(app)/quotes/actions.ts`: validasi kutipan berbeda,
+  menormalkan pasangan `(quote_a, quote_b)` dengan sort agar duplikat terbalik
+  tertolak, dan menampilkan pesan bila koneksi sudah ada (`23505`).
+- Halaman `/connections` kini menampilkan form "Tambah koneksi" di atas daftar.
+- Kunci i18n baru EN/ID: `conn.new`, `conn.pickA`, `conn.pickB`, `conn.reason`,
+  `conn.create`.
+
+### Verifikasi yang sudah dilakukan
+
+- Alur UI nyata (Playwright, akun uji sekali pakai): signup → login → `/dashboard`
+  → `/connections` → pilih dua kutipan → simpan; baris `connections` tercipta di DB
+  dan pesan sukses tampil. Akun uji lalu dihapus lewat SQL.
+- Alur buku/kutipan/reorder sebelumnya terverifikasi dari data user asli:
+  `quote_no` tetap (2 tetap 2) saat `display_order` diubah ke 1.
+- `tsc --noEmit` bersih.
+- Tag belum dibuat user; jalurnya sudah ada lewat field "tags" pada form ubah kutipan.
+
+## 2026-12-09 - Perbaikan simpan tag pada edit kutipan
+
+### Bug
+
+- Form ubah kutipan (`QuoteForm`) punya field `tags`, tetapi `updateQuote` tidak pernah
+  membacanya: tag yang diketik hilang tanpa pesan error (`quote_tags` tetap kosong).
+  `createQuote` sudah menangani tag, jadi hanya jalur edit yang rusak.
+
+### Perbaikan
+
+- `updateQuote` (`web/app/(app)/quotes/actions.ts`) sekarang menyinkronkan `quote_tags`
+  setiap simpan: `ensureTags` untuk nama baru, hapus link lama milik kutipan itu, lalu
+  pasang link baru (di-dedup dengan `Set`), plus `revalidatePath("/tags")`.
+- Menghapus semua isi field `tags` kini benar-benar melepas semua tag kutipan.
+
+### Verifikasi
+
+- Uji UI Playwright (akun sekali pakai): isi `courage, stoicism` → `tags` = 2 baris,
+  `quote_tags` = 2 link; kosongkan field → `quote_tags` = 0 link. Akun uji dihapus.
+- Data user asli tetap utuh (`books:1 quotes:2`).
+
+## 2026-12-09 (lanjutan) - Optimalisasi navigasi
+
+### Perubahan
+
+- `app/(app)/loading.tsx` + `.spinner` di `globals.css` (menghormati
+  `prefers-reduced-motion`): navigasi tidak lagi terasa freeze.
+- `app/(app)/error.tsx`: batas error route dengan tombol "Try again" + kembali ke
+  dashboard, tidak lagi layar kosong.
+- `app/(app)/layout.tsx`: `auth.getUser()` diganti `auth.getClaims()` — middleware
+  sudah me-refresh sesi, jadi verifikasi JWT dilakukan lokal tanpa round trip kedua
+  ke GoTrue.
+- `lib/queries.ts`: `select("*")` diganti daftar kolom eksplisit (`BOOK_COLS`,
+  `QUOTE_COLS`) untuk books/quotes/tags.
+
+### Sengaja tidak diubah
+
+- `getDashboardStats` tetap 4 count paralel: `tags` dan `connections` berelasi ke
+  `auth.users`, bukan ke `books`, jadi tidak bisa dihitung lewat satu embed dan
+  menambah RPC hanya menambah permukaan API.
+
+### Verifikasi
+
+- Playwright (akun sekali pakai): login + 7 rute (`/dashboard`, `/books`,
+  `/books/[id]`, `/quotes`, `/tags`, `/connections`, `/assistant`, `/assistant?q=`)
+  semuanya HTTP 200, konten benar, **0 console/page error**, UI error tidak muncul.
+  Akun uji dihapus.
+- `npx tsc --noEmit` bersih, `next build` sukses (14,1 s).
+- `next start` (mode produksi): `/login` stabil 146–204 ms vs 600–900 ms sebelumnya.

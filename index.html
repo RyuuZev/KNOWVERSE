@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Knowverse — Build your second mind</title>
+<meta name="description" content="A quiet place to preserve what you read, record what you understand, and rediscover the ideas that shaped you." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%230a0910'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23b9a6ff'/%3E%3Cellipse cx='20' cy='20' rx='14' ry='6' fill='none' stroke='%23b9a6ff' stroke-opacity='.65' transform='rotate(-25 20 20)'/%3E%3Cellipse cx='20' cy='20' rx='14' ry='6' fill='none' stroke='%23b9a6ff' stroke-opacity='.35' transform='rotate(50 20 20)'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ LANDING ============ -->
+<div id="landing" class="landing">
+  <div class="landing-glow" aria-hidden="true"></div>
+  <header class="landing-header">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="4.5" fill="currentColor"/><ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-opacity=".55" stroke-width="1.3" transform="rotate(-25 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-opacity=".3" stroke-width="1.3" transform="rotate(50 20 20)"/><circle cx="33" cy="12" r="1.6" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-name">Knowverse</span>
+    </a>
+    <nav class="landing-nav">
+      <a href="#how" class="nav-quiet">How it works</a>
+      <button class="btn btn-ghost" data-auth="signin">Sign in</button>
+      <button class="btn btn-primary" data-auth="signup">Create account</button>
+    </nav>
+  </header>
+
+  <main class="landing-main">
+    <p class="eyebrow" data-i18n="landing.eyebrow">A personal universe of knowledge</p>
+    <blockquote class="hero-quote">
+      <span class="quote-glyph" aria-hidden="true">&ldquo;</span>
+      You have power over your mind — not outside events. Realize this, and you will find strength.
+    </blockquote>
+    <p class="hero-attrib">Marcus Aurelius &middot; <em>Meditations</em></p>
+
+    <p class="hero-lede" data-i18n="landing.lede">
+      Knowverse is a quiet place to keep what you read. Save the passages that stop you,
+      write what you understood, and find them again — years later, when it matters.
+    </p>
+
+    <div class="hero-actions"></div>
+
+    <p class="hero-fine" data-i18n="landing.fine">Private by default &middot; Your books stay in your own Google Drive</p>
+  </main>
+
+  <section id="how" class="landing-loop">
+    <div class="loop-item"><span class="loop-num">01</span><h3 data-i18n="landing.loop.read.t">Read</h3><p data-i18n="landing.loop.read.d">A physical book or a digital one — the choice stays yours.</p></div>
+    <div class="loop-arrow" aria-hidden="true">→</div>
+    <div class="loop-item"><span class="loop-num">02</span><h3 data-i18n="landing.loop.capture.t">Capture</h3><p data-i18n="landing.loop.capture.d">Keep the passage, its book, and the page it came from.</p></div>
+    <div class="loop-arrow" aria-hidden="true">→</div>
+    <div class="loop-item"><span class="loop-num">03</span><h3 data-i18n="landing.loop.understand.t">Understand</h3><p data-i18n="landing.loop.understand.d">Write your own interpretation. AI may help; the thinking is yours.</p></div>
+    <div class="loop-arrow" aria-hidden="true">→</div>
+    <div class="loop-item"><span class="loop-num">04</span><h3 data-i18n="landing.loop.rediscover.t">Rediscover</h3><p data-i18n="landing.loop.rediscover.d">Search, revisit, and see how one idea quietly connects to another.</p></div>
+  </section>
+
+  <footer class="landing-footer">
+    <span data-i18n="landing.footer.a">Knowverse &mdash; prototype</span>
+    <span class="dot-sep"></span>
+    <span data-i18n="landing.footer.b">Illustrative data only</span>
+  </footer>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app" hidden>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <a class="brand brand-sm" href="#/dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="4.5" fill="currentColor"/><ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-opacity=".55" stroke-width="1.3" transform="rotate(-25 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" stroke-opacity=".3" stroke-width="1.3" transform="rotate(50 20 20)"/></svg>
+        </span>
+        <span class="brand-name">Knowverse</span>
+      </a>
+    </div>
+
+    <nav class="side-nav" id="side-nav">
+      <a class="side-link" data-route="dashboard" href="#/dashboard"><span class="ico" data-icon="compass"></span><span data-i18n="nav.dashboard">Dashboard</span></a>
+      <a class="side-link" data-route="books" href="#/books"><span class="ico" data-icon="book"></span><span data-i18n="nav.books">My Books</span></a>
+      <a class="side-link" data-route="quotes" href="#/quotes"><span class="ico" data-icon="quote"></span><span data-i18n="nav.quotes">Quotes</span></a>
+      <a class="side-link" data-route="connections" href="#/connections"><span class="ico" data-icon="nodes"></span><span data-i18n="nav.connections">Connections</span></a>
+      <a class="side-link" data-route="assistant" href="#/assistant"><span class="ico" data-icon="spark"></span><span data-i18n="nav.assistant">AI Assistant</span></a>
+      <a class="side-link" data-route="tags" href="#/tags"><span class="ico" data-icon="tag"></span><span data-i18n="nav.tags">Tags</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="id">ID</button>
+      </div>
+      <button class="side-link theme-toggle" id="theme-toggle" type="button">
+        <span class="ico" data-icon="sun"></span>
+        <span id="theme-label">Light appearance</span>
+      </button>
+      <div class="user-card" id="user-card">
+        <span class="avatar" id="avatar">R</span>
+        <div class="user-meta">
+          <strong>Ryu</strong>
+          <span data-i18n="nav.user.sub">Personal library</span>
+        </div>
+        <button class="icon-btn" id="signout" title="Sign out" data-icon="logout" type="button"></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-body">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menu-btn" aria-label="Open navigation" data-i18n-aria="nav.openNav" data-icon="menu" type="button"></button>
+      <div class="topbar-titles">
+        <h1 id="page-title">Dashboard</h1>
+        <p id="page-sub"></p>
+      </div>
+      <div class="topbar-tools">
+        <div class="search" id="search-box">
+          <span data-icon="search" class="search-ico"></span>
+          <input id="search-input" type="search" placeholder="Search books, quotes, tags…" autocomplete="off" aria-label="Global search" data-i18n-ph="search.placeholder" data-i18n-aria="search.aria" />
+          <kbd>/</kbd>
+          <div class="search-results" id="search-results" hidden></div>
+        </div>
+        <button class="icon-btn" id="theme-toggle-2" aria-label="Toggle appearance" data-i18n-aria="nav.toggleAppearance" data-icon="sun" type="button"></button>
+      </div>
+    </header>
+
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+
+  <div class="scrim" id="scrim"></div>
+</div>
+
+<div class="modal-root" id="modal-root" hidden></div>
+<div class="toast-root" id="toast-root" aria-live="polite"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
