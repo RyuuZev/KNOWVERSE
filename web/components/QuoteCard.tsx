@@ -77,7 +77,12 @@ export function QuoteCard({
                 <input type="hidden" name="id" value={quote.id} />
                 <input type="hidden" name="book_id" value={quote.book_id} />
                 <input type="hidden" name="direction" value="down" />
-                <button className="icon-btn" type="submit" title={labels.moveDown} aria-label={labels.moveDown}>
+                <button
+                  className="icon-btn"
+                  type="submit"
+                  title={labels.moveDown}
+                  aria-label={labels.moveDown}
+                >
                   <Icon name="down" />
                 </button>
               </form>

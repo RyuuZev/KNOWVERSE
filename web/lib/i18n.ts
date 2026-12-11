@@ -108,7 +108,8 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
 
     "dash.eyebrow": "Your second mind",
     "dash.title": "Rediscover what you know.",
-    "dash.lede": "{q} passages kept from {b} books. Not a feed — just your own thinking, waiting to be found again.",
+    "dash.lede":
+      "{q} passages kept from {b} books. Not a feed — just your own thinking, waiting to be found again.",
     "dash.rediscover": "Rediscover a quote",
     "dash.ask": "Ask your library",
     "dash.books": "Books",
@@ -288,8 +289,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
       "The following pages are a prototype rendering. In production this area would display the PDF or EPUB stored in your own Google Drive, opened only when you ask for it.",
     "reader.outro":
       "A reader is a place to slow down. Selecting a passage becomes a direct path into your library — the quote keeps its book, its page, and, where available, a stable source location.",
-    "reader.last":
-      "When you are done, the text stays here. What you chose to keep is what follows you back.",
+    "reader.last": "When you are done, the text stays here. What you chose to keep is what follows you back.",
     "reader.save": "Save selection as Quote",
 
     "random.title": "Rediscovered",
@@ -378,9 +378,11 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "landing.loop.capture.t": "Simpan",
     "landing.loop.capture.d": "Simpan kutipan, bukunya, dan halaman asalnya.",
     "landing.loop.understand.t": "Pahami",
-    "landing.loop.understand.d": "Tulis interpretasimu sendiri. AI boleh membantu; pemikirannya tetap milikmu.",
+    "landing.loop.understand.d":
+      "Tulis interpretasimu sendiri. AI boleh membantu; pemikirannya tetap milikmu.",
     "landing.loop.rediscover.t": "Temukan kembali",
-    "landing.loop.rediscover.d": "Cari, buka lagi, dan lihat bagaimana satu ide diam-diam terhubung ke ide lain.",
+    "landing.loop.rediscover.d":
+      "Cari, buka lagi, dan lihat bagaimana satu ide diam-diam terhubung ke ide lain.",
     "landing.footer.a": "Knowverse — prototipe",
     "landing.footer.b": "Data ilustratif saja",
 
@@ -411,7 +413,8 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
 
     "dash.eyebrow": "Pikiran keduamu",
     "dash.title": "Temukan kembali yang kamu tahu.",
-    "dash.lede": "{q} kutipan tersimpan dari {b} buku. Bukan feed — hanya pikiranmu sendiri, menunggu ditemukan lagi.",
+    "dash.lede":
+      "{q} kutipan tersimpan dari {b} buku. Bukan feed — hanya pikiranmu sendiri, menunggu ditemukan lagi.",
     "dash.rediscover": "Temukan kembali kutipan",
     "dash.ask": "Tanya perpustakaanmu",
     "dash.books": "Buku",
@@ -591,7 +594,8 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
       "Halaman berikut adalah tampilan prototipe. Di produksi, area ini akan menampilkan PDF atau EPUB yang tersimpan di Google Drive milikmu, dan hanya dibuka saat kamu memintanya.",
     "reader.outro":
       "Pembaca adalah tempat untuk melambat. Memilih satu bagian menjadi jalan langsung ke perpustakaanmu — kutipan menyimpan bukunya, halamannya, dan lokasi sumber yang stabil bila tersedia.",
-    "reader.last": "Saat selesai, teksnya tetap di sini. Yang kamu pilih untuk disimpan itulah yang mengikutimu kembali.",
+    "reader.last":
+      "Saat selesai, teksnya tetap di sini. Yang kamu pilih untuk disimpan itulah yang mengikutimu kembali.",
     "reader.save": "Simpan pilihan sebagai Kutipan",
 
     "random.title": "Ditemukan kembali",

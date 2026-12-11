@@ -12,7 +12,10 @@ const email = `uicheck${Date.now()}@gmail.com`;
 const password = "Pw-" + Math.random().toString(36).slice(2) + "-Aa1";
 
 const api = (p, opts = {}) =>
-  fetch(URL + p, { ...opts, headers: { apikey: KEY, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  fetch(URL + p, {
+    ...opts,
+    headers: { apikey: KEY, "Content-Type": "application/json", ...(opts.headers || {}) }
+  });
 
 (async () => {
   const su = await api("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password }) });
@@ -30,11 +33,20 @@ const api = (p, opts = {}) =>
   if (!r.ok) throw new Error("books: " + (await r.text()));
 
   const bookRows = await (await api("/rest/v1/books?select=id,title", { headers: auth })).json();
-  const quotes = bookRows.map((b, i) => ({ user_id: uid, book_id: b.id, content: `UC Quote ${i}`, quote_no: 1 }));
+  const quotes = bookRows.map((b, i) => ({
+    user_id: uid,
+    book_id: b.id,
+    content: `UC Quote ${i}`,
+    quote_no: 1
+  }));
   await api("/rest/v1/quotes", { method: "POST", headers: auth, body: JSON.stringify(quotes) });
   const qrows = await (await api("/rest/v1/quotes?select=id&limit=3", { headers: auth })).json();
 
-  await api("/rest/v1/tags", { method: "POST", headers: auth, body: JSON.stringify([{ user_id: uid, name: "uicheck" }]) });
+  await api("/rest/v1/tags", {
+    method: "POST",
+    headers: auth,
+    body: JSON.stringify([{ user_id: uid, name: "uicheck" }])
+  });
   const [tag] = await (await api("/rest/v1/tags?select=id&name=eq.uicheck", { headers: auth })).json();
   await api("/rest/v1/quote_tags", {
     method: "POST",
@@ -99,7 +111,9 @@ const api = (p, opts = {}) =>
   console.assert(connsLeft === 0, "connection deleted");
 
   const check = await (await api(`/rest/v1/tags?user_id=eq.${uid}&select=id`, { headers: auth })).json();
-  const ccheck = await (await api(`/rest/v1/connections?user_id=eq.${uid}&select=id`, { headers: auth })).json();
+  const ccheck = await (
+    await api(`/rest/v1/connections?user_id=eq.${uid}&select=id`, { headers: auth })
+  ).json();
   console.log("db tags/connections:", check.length, ccheck.length);
   console.assert(check.length === 0 && ccheck.length === 0, "db rows gone");
   console.log("console errors:", errors.length, errors.slice(0, 3));

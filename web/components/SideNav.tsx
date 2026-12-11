@@ -11,7 +11,8 @@ export function SideNav({ items }: { items: NavItem[] }) {
   return (
     <nav className="side-nav" id="side-nav">
       {items.map((item) => {
-        const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
+        const active =
+          pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(item.href));
         return (
           <Link key={item.href} className={`side-link${active ? " active" : ""}`} href={item.href}>
             <span className="ico">

@@ -3,7 +3,12 @@ import { dictionaries, type Lang } from "./i18n";
 import { extra } from "./i18n.extra";
 
 function dict(lang: Lang): Record<string, string> {
-  return { ...(dictionaries.en ?? {}), ...(extra.en ?? {}), ...(dictionaries[lang] ?? {}), ...(extra[lang] ?? {}) };
+  return {
+    ...(dictionaries.en ?? {}),
+    ...(extra.en ?? {}),
+    ...(dictionaries[lang] ?? {}),
+    ...(extra[lang] ?? {})
+  };
 }
 
 export const LANG_COOKIE = "kv_lang";
@@ -27,11 +32,7 @@ export function translator(lang: Lang) {
   };
 }
 
-export function localized<T extends Record<string, unknown>>(
-  row: T,
-  field: string,
-  lang: Lang
-): string {
+export function localized<T extends Record<string, unknown>>(row: T, field: string, lang: Lang): string {
   if (!row) return "";
   const idValue = row[`${field}_id`];
   const baseValue = row[field];

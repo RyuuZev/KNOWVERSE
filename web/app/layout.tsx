@@ -1,7 +1,25 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
+import { Plus_Jakarta_Sans, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
 import { getLang, translator } from "@/lib/lang";
+
+// Self-hosted at build time: no third-party font origin, no render-blocking CSS.
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-jakarta",
+  display: "swap"
+});
+
+const serif = Source_Serif_4({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-source-serif",
+  display: "swap"
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
@@ -18,15 +36,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const theme = store.get("kv_theme")?.value === "light" ? "light" : "dark";
 
   return (
-    <html lang={lang} data-theme={theme} suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html
+      lang={lang}
+      data-theme={theme}
+      className={`${sans.variable} ${serif.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <div className="grain" aria-hidden="true" />
         {children}

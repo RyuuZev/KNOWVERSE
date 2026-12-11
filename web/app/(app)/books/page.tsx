@@ -5,11 +5,7 @@ import { BookCover } from "@/components/BookCover";
 import { BookForm } from "@/components/BookForm";
 import { Pager } from "@/components/Pager";
 
-export default async function BooksPage({
-  searchParams
-}: {
-  searchParams: Promise<{ page?: string }>;
-}) {
+export default async function BooksPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
   const lang = await getLang();
   const t = translator(lang);
   const sp = await searchParams;
@@ -41,9 +37,7 @@ export default async function BooksPage({
       </div>
 
       <details className="panel add-panel">
-        <summary className="btn btn-primary add-summary">
-          {t("books.add")}
-        </summary>
+        <summary className="btn btn-primary add-summary">{t("books.add")}</summary>
         <div style={{ marginTop: 16 }}>
           <BookForm labels={labels} />
         </div>
@@ -85,7 +79,11 @@ export default async function BooksPage({
         page={books.page}
         pages={books.pages}
         basePath="/books"
-        labels={{ prev: t("common.prev"), next: t("common.next"), of: t("common.pageOf", { p: books.page, n: books.pages }) }}
+        labels={{
+          prev: t("common.prev"),
+          next: t("common.next"),
+          of: t("common.pageOf", { p: books.page, n: books.pages })
+        }}
       />
     </>
   );

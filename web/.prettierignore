@@ -1,0 +1,7 @@
+.next
+node_modules
+next-env.d.ts
+tsconfig.tsbuildinfo
+shots
+*.log
+package-lock.json

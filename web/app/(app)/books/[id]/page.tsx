@@ -72,13 +72,23 @@ export default async function BookDetailPage({ params }: { params: Promise<{ id:
 
   return (
     <>
-      <Link className="link-quiet" href="/books" style={{ marginBottom: 20, display: "inline-flex", alignItems: "center", gap: 6 }}>
+      <Link
+        className="link-quiet"
+        href="/books"
+        style={{ marginBottom: 20, display: "inline-flex", alignItems: "center", gap: 6 }}
+      >
         <Icon name="back" style={{ width: 16, height: 16 }} />
         {t("book.all")}
       </Link>
 
       <div className="detail-head">
-        <BookCover id={book.id} title={book.title} author={book.author} genre={book.genre} className="detail-cover" />
+        <BookCover
+          id={book.id}
+          title={book.title}
+          author={book.author}
+          genre={book.genre}
+          className="detail-cover"
+        />
         <div className="detail-info">
           <h2>{book.title}</h2>
           <div className="byline">

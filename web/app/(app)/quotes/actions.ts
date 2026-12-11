@@ -69,9 +69,9 @@ export async function createQuote(_prev: FormState, formData: FormData): Promise
   if (tagNames.length) {
     const tagIds = await ensureTags(user.id, tagNames);
     if (tagIds.length) {
-      await supabase.from("quote_tags").insert(
-        tagIds.map((tagId) => ({ quote_id: quote.id, tag_id: tagId, user_id: user.id }))
-      );
+      await supabase
+        .from("quote_tags")
+        .insert(tagIds.map((tagId) => ({ quote_id: quote.id, tag_id: tagId, user_id: user.id })));
     }
   }
 
@@ -159,7 +159,10 @@ export async function moveQuote(formData: FormData): Promise<void> {
   ordered[idx] = b;
   ordered[swapIdx] = a;
   for (let i = 0; i < ordered.length; i++) {
-    await supabase.from("quotes").update({ display_order: i + 1 }).eq("id", ordered[i].id);
+    await supabase
+      .from("quotes")
+      .update({ display_order: i + 1 })
+      .eq("id", ordered[i].id);
   }
   revalidatePath(`/books/${bookId}`);
 }

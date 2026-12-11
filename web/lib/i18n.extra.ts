@@ -46,7 +46,8 @@ export const extra: Record<Lang, Record<string, string>> = {
     "asst.sub": "Answers grounded in your own saved records",
     "asst.ask": "Ask",
     "asst.empty": "Save a few quotes, then ask about them here.",
-    "asst.unavailable": "The AI provider is not connected yet. Answers below are retrieved from your saved quotes by keyword.",
+    "asst.unavailable":
+      "The AI provider is not connected yet. Answers below are retrieved from your saved quotes by keyword.",
     "asst.results": "Closest saved passages",
 
     "web.reorderHint": "Use the arrows to reorder. The quote number never changes.",
@@ -101,7 +102,8 @@ export const extra: Record<Lang, Record<string, string>> = {
     "asst.sub": "Jawaban berpijak pada catatanmu sendiri",
     "asst.ask": "Tanya",
     "asst.empty": "Simpan beberapa kutipan, lalu bertanya di sini.",
-    "asst.unavailable": "Penyedia AI belum tersambung. Jawaban di bawah diambil dari kutipanmu berdasarkan kata kunci.",
+    "asst.unavailable":
+      "Penyedia AI belum tersambung. Jawaban di bawah diambil dari kutipanmu berdasarkan kata kunci.",
     "asst.results": "Kutipan terdekat",
 
     "web.reorderHint": "Gunakan panah untuk mengubah urutan. Nomor kutipan tidak pernah berubah.",

@@ -13,7 +13,9 @@ export default async function LoginPage({
   const t = translator(lang);
   const sp = await searchParams;
   const mode = sp.mode === "signup" ? "signup" : "signin";
-  const isConfigured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  const isConfigured = Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  );
 
   if (isConfigured) {
     try {

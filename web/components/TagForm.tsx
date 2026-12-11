@@ -13,7 +13,9 @@ export function TagForm({ labels }: { labels: { placeholder: string; create: str
       <button className="btn btn-primary" type="submit" disabled={pending}>
         {labels.create}
       </button>
-      {state.error ? <p className="auth-error">{state.error === "exists" ? labels.exists : state.error}</p> : null}
+      {state.error ? (
+        <p className="auth-error">{state.error === "exists" ? labels.exists : state.error}</p>
+      ) : null}
     </form>
   );
 }

@@ -14,7 +14,10 @@ const oldPw = "Old-pw-" + Math.random().toString(36).slice(2) + "-Aa1";
 const newPw = "New-pw-" + Math.random().toString(36).slice(2) + "-Aa1";
 
 const api = (p, opts = {}) =>
-  fetch(URL_ + p, { ...opts, headers: { apikey: KEY, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  fetch(URL_ + p, {
+    ...opts,
+    headers: { apikey: KEY, "Content-Type": "application/json", ...(opts.headers || {}) }
+  });
 
 async function login(page, pw) {
   await page.goto(BASE + "/login");
@@ -25,7 +28,9 @@ async function login(page, pw) {
 }
 
 (async () => {
-  const s = await (await api("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password: oldPw }) })).json();
+  const s = await (
+    await api("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password: oldPw }) })
+  ).json();
   if (!s.access_token) throw new Error("signup: " + JSON.stringify(s));
 
   const browser = await chromium.launch();

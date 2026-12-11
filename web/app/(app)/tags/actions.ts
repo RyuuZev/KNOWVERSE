@@ -12,7 +12,9 @@ export async function createTag(_prev: FormState, formData: FormData): Promise<F
   } = await supabase.auth.getUser();
   if (!user) return { error: "Not signed in." };
 
-  const name = String(formData.get("name") ?? "").trim().slice(0, 32);
+  const name = String(formData.get("name") ?? "")
+    .trim()
+    .slice(0, 32);
   if (!name) return { error: "Tag name is required." };
 
   const { data: existing } = await supabase

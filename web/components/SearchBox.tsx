@@ -36,7 +36,7 @@ export function SearchBox({ placeholder, aria }: { placeholder: string; aria: st
       if (boxRef.current && !boxRef.current.contains(e.target as Node)) setOpen(false);
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement?.tagName ?? ""))) {
+      if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName ?? "")) {
         e.preventDefault();
         boxRef.current?.querySelector("input")?.focus();
       }
@@ -77,7 +77,9 @@ export function SearchBox({ placeholder, aria }: { placeholder: string; aria: st
               type="button"
               onClick={() => {
                 setOpen(false);
-                router.push(h.type === "book" ? `/books/${h.id}` : `/quotes?q=${encodeURIComponent(h.title)}`);
+                router.push(
+                  h.type === "book" ? `/books/${h.id}` : `/quotes?q=${encodeURIComponent(h.title)}`
+                );
               }}
             >
               <strong>{h.title}</strong>

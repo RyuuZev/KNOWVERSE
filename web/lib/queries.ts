@@ -7,7 +7,8 @@ export type Tag = Database["public"]["Tables"]["tags"]["Row"];
 export type Connection = Database["public"]["Tables"]["connections"]["Row"];
 
 // Only the columns the UI renders; keeps payloads small.
-const BOOK_COLS = "id,user_id,title,author,publisher,year,isbn,genre,description,source_type,drive_file_id,cover_url,created_at,updated_at";
+const BOOK_COLS =
+  "id,user_id,title,author,publisher,year,isbn,genre,description,source_type,drive_file_id,cover_url,created_at,updated_at";
 const QUOTE_COLS =
   "id,user_id,book_id,content,page,source_locator,explanation,visibility,quote_no,display_order,created_at,updated_at";
 
@@ -29,7 +30,6 @@ export async function getBookQuotes(bookId: string) {
   return data ?? [];
 }
 
-
 export async function getTags() {
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -49,7 +49,6 @@ export async function getQuoteTagIds(quoteIds?: string[]) {
   if (error) throw new Error(error.message);
   return data ?? [];
 }
-
 
 export async function getDashboardStats() {
   const supabase = await createClient();
@@ -111,7 +110,9 @@ export async function getQuoteCountsByBook(bookIds: string[]) {
   return counts;
 }
 
-export async function getQuotesPage(opts: { page?: number; tag?: string; q?: string } = {}): Promise<Paged<Quote>> {
+export async function getQuotesPage(
+  opts: { page?: number; tag?: string; q?: string } = {}
+): Promise<Paged<Quote>> {
   const supabase = await createClient();
   const { p, size, from, to } = span(opts.page);
 
@@ -208,8 +209,16 @@ export async function searchRecords(query: string) {
   const supabase = await createClient();
   const like = `%${query}%`;
   const [books, quotes] = await Promise.all([
-    supabase.from("books").select("id,title,author").or(`title.ilike.${like},author.ilike.${like},genre.ilike.${like}`).limit(8),
-    supabase.from("quotes").select("id,content,book_id,page,quote_no").or(`content.ilike.${like},explanation.ilike.${like}`).limit(10)
+    supabase
+      .from("books")
+      .select("id,title,author")
+      .or(`title.ilike.${like},author.ilike.${like},genre.ilike.${like}`)
+      .limit(8),
+    supabase
+      .from("quotes")
+      .select("id,content,book_id,page,quote_no")
+      .or(`content.ilike.${like},explanation.ilike.${like}`)
+      .limit(10)
   ]);
   return { books: books.data ?? [], quotes: quotes.data ?? [] };
 }

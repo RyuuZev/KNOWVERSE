@@ -1,7 +1,13 @@
 "use client";
 
 import { useActionState } from "react";
-import { signInWithPassword, signUpWithPassword, signInWithGoogle, sendMagicLink, type AuthState } from "@/app/login/actions";
+import {
+  signInWithPassword,
+  signUpWithPassword,
+  signInWithGoogle,
+  sendMagicLink,
+  type AuthState
+} from "@/app/login/actions";
 
 const initial: AuthState = {};
 

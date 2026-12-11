@@ -39,11 +39,23 @@ export function QuoteForm({
       <div className="field-row">
         <div className="field">
           <label htmlFor="page">{labels.page}</label>
-          <input className="inp" id="page" name="page" type="number" min={1} defaultValue={quote?.page ?? ""} />
+          <input
+            className="inp"
+            id="page"
+            name="page"
+            type="number"
+            min={1}
+            defaultValue={quote?.page ?? ""}
+          />
         </div>
         <div className="field">
           <label htmlFor="visibility">{labels.visibility}</label>
-          <select className="inp" id="visibility" name="visibility" defaultValue={quote?.visibility ?? "private"}>
+          <select
+            className="inp"
+            id="visibility"
+            name="visibility"
+            defaultValue={quote?.visibility ?? "private"}
+          >
             <option value="private">{labels.private}</option>
             <option value="public">{labels.public}</option>
           </select>
@@ -62,7 +74,13 @@ export function QuoteForm({
       </div>
       <div className="field">
         <label htmlFor="tags">{labels.tags}</label>
-        <input className="inp" id="tags" name="tags" defaultValue={defaultTags ?? ""} placeholder={labels.tagsPh} />
+        <input
+          className="inp"
+          id="tags"
+          name="tags"
+          defaultValue={defaultTags ?? ""}
+          placeholder={labels.tagsPh}
+        />
       </div>
       {state.error ? <p className="auth-error">{state.error}</p> : null}
       {state.ok ? <p className="auth-ok">{labels.saved}</p> : null}

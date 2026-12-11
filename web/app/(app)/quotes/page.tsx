@@ -77,7 +77,12 @@ export default async function QuotesPage({
       <div className="search" style={{ marginBottom: 14, maxWidth: 420 }}>
         <form action="/quotes" method="get">
           {active ? <input type="hidden" name="tag" value={active} /> : null}
-          <input name="q" defaultValue={searchTerm} placeholder={t("quotes.searchPh")} aria-label={t("quotes.searchPh")} />
+          <input
+            name="q"
+            defaultValue={searchTerm}
+            placeholder={t("quotes.searchPh")}
+            aria-label={t("quotes.searchPh")}
+          />
         </form>
       </div>
 
@@ -129,7 +134,11 @@ export default async function QuotesPage({
         pages={quotes.pages}
         basePath="/quotes"
         params={{ tag: active, q: searchTerm || undefined }}
-        labels={{ prev: t("common.prev"), next: t("common.next"), of: t("common.pageOf", { p: quotes.page, n: quotes.pages }) }}
+        labels={{
+          prev: t("common.prev"),
+          next: t("common.next"),
+          of: t("common.pageOf", { p: quotes.page, n: quotes.pages })
+        }}
       />
     </>
   );

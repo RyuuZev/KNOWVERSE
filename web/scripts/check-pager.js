@@ -21,7 +21,11 @@ const api = (path, opts = {}) =>
   const uid = session.user.id;
   const auth = { Authorization: `Bearer ${token}` };
 
-  const books = Array.from({ length: 30 }, (_, i) => ({ user_id: uid, title: `Book ${String(i).padStart(2, "0")}`, author: "Tester" }));
+  const books = Array.from({ length: 30 }, (_, i) => ({
+    user_id: uid,
+    title: `Book ${String(i).padStart(2, "0")}`,
+    author: "Tester"
+  }));
   let r = await api("/rest/v1/books", { method: "POST", headers: auth, body: JSON.stringify(books) });
   if (!r.ok) throw new Error("books insert: " + (await r.text()));
 
@@ -51,11 +55,19 @@ const api = (path, opts = {}) =>
   console.assert(p1.pages === 2 && p2.pages === 2, "pages should be 2");
 
   // tag filter path: quote_tags -> in("id", ids)
-  const t = await api("/rest/v1/tags", { method: "POST", headers: { ...auth, Prefer: "return=representation" }, body: JSON.stringify([{ user_id: uid, name: "stoic" }]) });
+  const t = await api("/rest/v1/tags", {
+    method: "POST",
+    headers: { ...auth, Prefer: "return=representation" },
+    body: JSON.stringify([{ user_id: uid, name: "stoic" }])
+  });
   const [tag] = await t.json();
   const someQuotes = await api("/rest/v1/quotes?select=id&limit=5", { headers: auth });
   const qids = (await someQuotes.json()).map((q) => q.id);
-  await api("/rest/v1/quote_tags", { method: "POST", headers: auth, body: JSON.stringify(qids.map((quote_id) => ({ quote_id, tag_id: tag.id }))) });
+  await api("/rest/v1/quote_tags", {
+    method: "POST",
+    headers: auth,
+    body: JSON.stringify(qids.map((quote_id) => ({ quote_id, tag_id: tag.id })))
+  });
   const tagged = await api(`/rest/v1/quotes?select=id&id=in.(${qids.join(",")})&offset=0&limit=24`, {
     headers: { ...auth, Prefer: "count=exact" }
   });

@@ -55,7 +55,13 @@ export function ThemeToggle({
 
   if (variant === "inline") {
     return (
-      <button type="button" className="link-quiet" onClick={toggle} aria-pressed={theme === "dark"} disabled={pending}>
+      <button
+        type="button"
+        className="link-quiet"
+        onClick={toggle}
+        aria-pressed={theme === "dark"}
+        disabled={pending}
+      >
         {label}
       </button>
     );

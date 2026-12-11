@@ -6,13 +6,7 @@ import type { Book } from "@/lib/queries";
 
 const initial: FormState = {};
 
-export function BookForm({
-  book,
-  labels
-}: {
-  book?: Book | null;
-  labels: Record<string, string>;
-}) {
+export function BookForm({ book, labels }: { book?: Book | null; labels: Record<string, string> }) {
   const action = book ? updateBook : createBook;
   const [state, formAction, pending] = useActionState(action, initial);
 
@@ -49,7 +43,13 @@ export function BookForm({
       </div>
       <div className="field">
         <label htmlFor="description">{labels.description}</label>
-        <textarea className="inp" id="description" name="description" rows={3} defaultValue={book?.description ?? ""} />
+        <textarea
+          className="inp"
+          id="description"
+          name="description"
+          rows={3}
+          defaultValue={book?.description ?? ""}
+        />
       </div>
       {state.error ? <p className="auth-error">{state.error}</p> : null}
       {state.ok ? <p className="auth-ok">{labels.saved}</p> : null}

@@ -10,8 +10,26 @@ function BrandMark() {
     <span className="brand-mark" aria-hidden="true">
       <svg viewBox="0 0 40 40" fill="none">
         <circle cx="20" cy="20" r="4.5" fill="currentColor" />
-        <ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" strokeOpacity=".55" strokeWidth="1.3" transform="rotate(-25 20 20)" />
-        <ellipse cx="20" cy="20" rx="16" ry="7" stroke="currentColor" strokeOpacity=".3" strokeWidth="1.3" transform="rotate(50 20 20)" />
+        <ellipse
+          cx="20"
+          cy="20"
+          rx="16"
+          ry="7"
+          stroke="currentColor"
+          strokeOpacity=".55"
+          strokeWidth="1.3"
+          transform="rotate(-25 20 20)"
+        />
+        <ellipse
+          cx="20"
+          cy="20"
+          rx="16"
+          ry="7"
+          stroke="currentColor"
+          strokeOpacity=".3"
+          strokeWidth="1.3"
+          transform="rotate(50 20 20)"
+        />
         <circle cx="33" cy="12" r="1.6" fill="currentColor" />
       </svg>
     </span>

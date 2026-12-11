@@ -12,7 +12,10 @@ const email = `seccheck${Date.now()}@gmail.com`;
 const password = "Pw-" + Math.random().toString(36).slice(2) + "-Aa1";
 
 const api = (p, opts = {}) =>
-  fetch(URL_ + p, { ...opts, headers: { apikey: KEY, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  fetch(URL_ + p, {
+    ...opts,
+    headers: { apikey: KEY, "Content-Type": "application/json", ...(opts.headers || {}) }
+  });
 
 (async () => {
   // --- headers ---
@@ -52,7 +55,9 @@ const api = (p, opts = {}) =>
 
   // search route uses the session cookie, so hit it from the browser context.
   // Size check runs before the limiter, so probe it first.
-  const longStatus = await page.evaluate(async () => (await fetch("/api/search?q=" + "a".repeat(200))).status);
+  const longStatus = await page.evaluate(
+    async () => (await fetch("/api/search?q=" + "a".repeat(200))).status
+  );
   console.log("long q:", longStatus);
   console.assert(longStatus === 413, "oversized q rejected");
 
@@ -69,8 +74,14 @@ const api = (p, opts = {}) =>
     return out;
   });
   const blockedAt = statuses.indexOf(429);
-  console.log("search: 200s =", statuses.filter((s) => s === 200).length, "blocked at request", blockedAt + 1,
-    "retry-after", statuses[blockedAt + 1] ?? "n/a");
+  console.log(
+    "search: 200s =",
+    statuses.filter((s) => s === 200).length,
+    "blocked at request",
+    blockedAt + 1,
+    "retry-after",
+    statuses[blockedAt + 1] ?? "n/a"
+  );
   console.assert(blockedAt > 0, "search rate limited");
 
   const fontOk = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
@@ -90,7 +101,10 @@ const api = (p, opts = {}) =>
     await page2.fill("#password[type=password]", "wrong-password-" + i);
     await page2.click("form.auth-form button[type=submit]");
     await page2.waitForTimeout(1200);
-    const txt = await page2.locator(".auth-error").innerText().catch(() => "");
+    const txt = await page2
+      .locator(".auth-error")
+      .innerText()
+      .catch(() => "");
     if (/too many/i.test(txt)) {
       console.log("login blocked at attempt", i + 1, "-", txt.slice(0, 60));
       sawLimit = true;

@@ -516,3 +516,59 @@ user yang lupa password terkunci permanen. Ini prasyarat rilis, bukan fitur baru
   Dashboard Supabase. Token OAuth MCP hanya punya scope
   `projects/database/analytics/secrets/edge_functions/environment/storage`;
   config auth tidak termasuk, dan `auth.config` bukan tabel Postgres.
+
+## 2026-12-11 (lanjutan) - Kualitas operasional: lint, format, CI, font
+
+### Tooling
+
+- Dev deps: `eslint@9`, `eslint-config-next@15`, `prettier@3`.
+- `web/eslint.config.mjs` (flat config, `next/core-web-vitals` + `next/typescript`);
+  `scripts/**/*.js` dikecualikan dari `no-require-imports` karena skrip uji
+  berjalan langsung di node, bukan lewat bundler.
+- `web/.prettierrc.json` (printWidth 110, double quotes, no trailing comma -
+  menyesuaikan gaya kode yang sudah ada), `web/.prettierignore`.
+- `package.json` script: `lint` (eslint), `format` (prettier --write),
+  `check` (`tsc --noEmit && eslint . && prettier --check .`).
+- Prettier diterapkan ke seluruh repo `web/`: 42 file, hanya whitespace/quotes,
+  tidak ada perubahan perilaku.
+
+### Dependency
+
+- `npm audit`: 2 kerentanan (postcss 8.4.31 lewat next, XSS + file read).
+  `next@15.5.29` adalah versi terbaru di jalur 15, jadi tidak ada patch upstream.
+  Diselesaikan dengan `overrides: { postcss: "8.5.34" }` -> `npm audit` **0
+  kerentanan**. `next build` tetap sukses, jadi override aman.
+- Memaksa `next@16` (saran `npm audit fix --force`) tidak diambil: major upgrade
+  di luar cakupan pekerjaan ini.
+
+### Font
+
+- Sebelumnya font dimuat dari `fonts.googleapis.com` lewat `<link>` di `<head>`
+  (render-blocking, pihak ketiga, dan CSP harus mengizinkan origin itu).
+- Diganti `next/font/google` (`Plus_Jakarta_Sans`, `Source_Serif_4`) yang
+  di-self-host saat build: variabel `--font-jakarta` / `--font-source-serif`
+  dipetakan ke `--font-ui` / `--font-serif` di `globals.css`.
+- Efek: 0 request pihak ketiga, `font-display: swap`, dan CSP bisa diperketat -
+  `style-src`/`font-src` tidak lagi menyebut domain Google.
+- ESLint warning `@next/next/no-page-custom-font` (satu-satunya warning) hilang.
+
+### CI
+
+- `.github/workflows/ci.yml`: `npm ci` -> typecheck -> lint -> prettier check ->
+  build, dengan env Supabase placeholder (build tidak menyentuh DB).
+- `.env.example`: komentar eksplisit bahwa `NEXT_PUBLIC_*` terkirim ke browser,
+  jadi `service_role` tidak boleh di sana.
+
+### Bersih-bersih
+
+- Dihapus: `web/dev-out.log`, `web/prod-out.log`, `web/shots/` (3 screenshot),
+  `web/tsconfig.tsbuildinfo`. Semua sudah ada di `.gitignore`.
+
+### Verifikasi
+
+- `npm run check` bersih (tsc + eslint 0 error/0 warning + prettier).
+- `npm run build` sukses.
+- `scripts/check-fonts.js` (produksi `next start`, akun sekali pakai):
+  90 face font terdaftar, `Plus Jakarta Sans` aktif di body dan
+  `Source Serif 4` di kutipan, **0 request eksternal**, 0 aset gagal.
+- Akun uji dihapus.

@@ -2,11 +2,7 @@ import { Icon } from "@/lib/icons";
 import { getLang, translator } from "@/lib/lang";
 import { searchRecords, getBookTitles } from "@/lib/queries";
 
-export default async function AssistantPage({
-  searchParams
-}: {
-  searchParams: Promise<{ q?: string }>;
-}) {
+export default async function AssistantPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const lang = await getLang();
   const t = translator(lang);
   const sp = await searchParams;
@@ -43,7 +39,13 @@ export default async function AssistantPage({
       </div>
 
       <form action="/assistant" method="get" className="composer">
-        <input className="inp" name="q" defaultValue={query} placeholder={t("asst.placeholder")} aria-label={t("asst.aria")} />
+        <input
+          className="inp"
+          name="q"
+          defaultValue={query}
+          placeholder={t("asst.placeholder")}
+          aria-label={t("asst.aria")}
+        />
         <button className="btn btn-primary" type="submit">
           <Icon name="send" style={{ width: 15, height: 15 }} />
           {t("asst.ask")}
@@ -73,7 +75,8 @@ export default async function AssistantPage({
                         <blockquote>{q.content}</blockquote>
                         <div className="cite-src">
                           <em>{bookTitle.get(q.book_id) ?? ""}</em>
-                          {q.page != null ? ` · ${t("common.page")} ${q.page}` : ""} · #{String(q.quote_no).padStart(2, "0")}
+                          {q.page != null ? ` · ${t("common.page")} ${q.page}` : ""} · #
+                          {String(q.quote_no).padStart(2, "0")}
                         </div>
                       </a>
                     ))}
