@@ -26,7 +26,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = translator(lang);
   return {
     title: t("doc.title"),
-    description: t("doc.description")
+    description: t("doc.description"),
+    // Private library: keep search engines out of the auth pages.
+    robots: { index: false, follow: false }
   };
 }
 

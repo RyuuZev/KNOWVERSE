@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getLang, translator } from "@/lib/lang";
 import { createClient } from "@/lib/supabase/server";
 import { LoginForm } from "@/components/LoginForm";
+import { allowSignup, googleAuthEnabled } from "@/lib/flags";
 
 export default async function LoginPage({
   searchParams
@@ -12,7 +13,7 @@ export default async function LoginPage({
   const lang = await getLang();
   const t = translator(lang);
   const sp = await searchParams;
-  const mode = sp.mode === "signup" ? "signup" : "signin";
+  const mode = sp.mode === "signup" && allowSignup ? "signup" : "signin";
   const isConfigured = Boolean(
     process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   );
@@ -47,7 +48,10 @@ export default async function LoginPage({
     noAccount: "New to Knowverse?",
     signinLink: t("landing.signin"),
     signupLink: t("landing.signup"),
-    notConfigured: t("auth.notConfigured")
+    notConfigured: t("auth.notConfigured"),
+    googleUnavailable: t("auth.googleUnavailable"),
+    allowSignup: allowSignup ? "1" : "",
+    googleAuth: googleAuthEnabled ? "1" : ""
   };
 
   return (

@@ -82,18 +82,24 @@ export function LoginForm({
 
       <div className="auth-or">{strings.or}</div>
 
-      <form action={signInWithGoogle}>
-        <button className="btn btn-primary auth-google" type="submit">
-          {strings.googleBtn}
-        </button>
-      </form>
+      {strings.googleAuth === "1" ? (
+        <form action={signInWithGoogle}>
+          <button className="btn btn-primary auth-google" type="submit">
+            {strings.googleBtn}
+          </button>
+        </form>
+      ) : (
+        <p className="auth-sub">{strings.googleUnavailable}</p>
+      )}
 
-      <p className="auth-switch">
-        {mode === "signup" ? strings.haveAccount : strings.noAccount}{" "}
-        <a href={mode === "signup" ? "/login?mode=signin" : "/login?mode=signup"}>
-          {mode === "signup" ? strings.signinLink : strings.signupLink}
-        </a>
-      </p>
+      {strings.allowSignup === "1" ? (
+        <p className="auth-switch">
+          {mode === "signup" ? strings.haveAccount : strings.noAccount}{" "}
+          <a href={mode === "signup" ? "/login?mode=signin" : "/login?mode=signup"}>
+            {mode === "signup" ? strings.signinLink : strings.signupLink}
+          </a>
+        </p>
+      ) : null}
     </div>
   );
 }

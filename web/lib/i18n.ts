@@ -18,10 +18,10 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "common.private": "Private",
     "common.public": "Public",
     "common.metadataOnly": "Metadata only",
-    "common.fullBook": "Full book · Google Drive",
+    "common.fullBook": "Full book linked",
     "common.fileLinked": "File linked",
     "common.noFile": "No file linked",
-    "common.prototype": "Prototype",
+    "common.prototype": "Beta",
     "common.lookUp": "Look up",
     "common.notNow": "Not now",
     "common.page": "page",
@@ -69,7 +69,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "landing.eyebrow": "A personal universe of knowledge",
     "landing.lede":
       "Knowverse is a quiet place to keep what you read. Save the passages that stop you, write what you understood, and find them again — years later, when it matters.",
-    "landing.fine": "Private by default · Your books stay in your own Google Drive",
+    "landing.fine": "Private by default · Only you can read your library",
     "landing.loop.read.t": "Read",
     "landing.loop.read.d": "A physical book or a digital one — the choice stays yours.",
     "landing.loop.capture.t": "Capture",
@@ -78,16 +78,16 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "landing.loop.understand.d": "Write your own interpretation. AI may help; the thinking is yours.",
     "landing.loop.rediscover.t": "Rediscover",
     "landing.loop.rediscover.d": "Search, revisit, and see how one idea quietly connects to another.",
-    "landing.footer.a": "Knowverse — prototype",
-    "landing.footer.b": "Illustrative data only",
+    "landing.footer.a": "Knowverse",
+    "landing.footer.b": "Your library, private by default",
 
     "auth.signup.title": "Create your library",
     "auth.signin.title": "Welcome back",
-    "auth.sub": "Prototype only — this simulates Google Sign-in. No account is created.",
+    "auth.sub": "Sign in to open your library.",
     "auth.note":
-      "Knowverse uses Google Sign-in. Signing in does not grant access to your Google Drive — Drive access is a separate, explicit permission.",
-    "auth.signupBtn": "Create account with Google",
-    "auth.signinBtn": "Continue with Google",
+      "Your library is visible only to your account. Signing in with a password, a magic link, or Google all open the same private library.",
+    "auth.signupBtn": "Create account",
+    "auth.signinBtn": "Sign in",
     "auth.hint": "Your library stays private by default.",
     "auth.forgot": "Forgot your password?",
     "reset.title": "Reset your password",
@@ -154,7 +154,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "book.emptyText": "Capture the first passage you want to keep from this book.",
     "book.notFoundTitle": "Book not found",
     "book.notFoundLink": "Back to My Books",
-    "book.readerSub": "{author} · file linked from Google Drive",
+    "book.readerSub": "{author}",
 
     "quote.badge": "Quote #{n}",
     "quote.explanation": "Your explanation",
@@ -202,11 +202,11 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "conn.flagOn": "Flagged — inaccurate connections help improve suggestions",
     "conn.flagOff": "Flag removed",
 
-    "asst.cardTitle": "Ask about your own saved knowledge",
+    "asst.cardTitle": "Search your own saved knowledge",
     "asst.cardText":
-      "Answers are grounded in your saved quotes and show their book and page. The assistant cannot invent quotes or citations.",
+      "Searches the quotes you saved and shows the book and page. Keyword matching, not a language model - no invented quotes or citations.",
     "asst.greeting":
-      "Ask me something about what you have saved. I look across your books, quotes, explanations, and tags — and I will always show you where an answer came from.",
+      "Type a phrase and I will find the quotes that contain it. Results always show the book, page and quote number.",
     "asst.sugg1": "Control and worry",
     "asst.sugg2": "Money and enough",
     "asst.sugg3": "Focus and attention",
@@ -217,7 +217,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "asst.sugg4.q": "What have I saved about meaning and suffering?",
     "asst.placeholder": "Ask your library…",
     "asst.send": "Send",
-    "asst.grounded": "Grounded in your records",
+    "asst.grounded": "Searching your saved quotes",
     "asst.inputAria": "Message the AI assistant",
 
     "search.placeholder": "Search books, quotes, tags…",
@@ -260,7 +260,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "bf.tabMeta": "Metadata only",
     "bf.tabFull": "Full book upload",
     "bf.isbn": "ISBN (optional)",
-    "bf.lookupHint": "Lookup is a prototype simulation. You can always type metadata yourself.",
+    "bf.lookupHint": "Lookup fills in what it can from the ISBN. Always check the result before saving.",
     "bf.title": "Title",
     "bf.author": "Author",
     "bf.year": "Year",
@@ -270,7 +270,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "bf.descPh": "A short note about this book…",
     "bf.dropTitle": "Drop a PDF or EPUB here",
     "bf.dropText": "or click to choose a file",
-    "bf.fileLinked": "File linked (Drive)",
+    "bf.fileLinked": "File linked",
     "bf.fileSelected": "File selected",
     "bf.privacy":
       "The file would be uploaded to Google Drive / Knowverse / Books in your own account. Knowverse stores only metadata and a file reference. A full-book file never becomes public automatically.",
@@ -284,7 +284,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "qf.saveBtn": "Save quote",
     "quotes.tagged": "tagged “{tag}”",
 
-    "reader.hint": "Prototype reader — select any passage to save it as a Quote.",
+    "reader.hint": "Select any passage to save it as a Quote.",
     "reader.intro":
       "The following pages are a prototype rendering. In production this area would display the PDF or EPUB stored in your own Google Drive, opened only when you ask for it.",
     "reader.outro":
@@ -321,10 +321,10 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "common.private": "Privat",
     "common.public": "Publik",
     "common.metadataOnly": "Metadata saja",
-    "common.fullBook": "Buku lengkap · Google Drive",
+    "common.fullBook": "Buku lengkap tertaut",
     "common.fileLinked": "File tertaut",
     "common.noFile": "Tidak ada file tertaut",
-    "common.prototype": "Prototipe",
+    "common.prototype": "Beta",
     "common.lookUp": "Cari",
     "common.notNow": "Nanti saja",
     "common.page": "hlm.",
@@ -372,7 +372,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "landing.eyebrow": "Semesta pengetahuan pribadi",
     "landing.lede":
       "Knowverse adalah ruang tenang untuk menyimpan apa yang kamu baca. Simpan kalimat yang membuatmu berhenti, tulis apa yang kamu pahami, lalu temukan lagi — bertahun-tahun kemudian, saat benar-benar dibutuhkan.",
-    "landing.fine": "Privat secara default · Bukumu tetap di Google Drive milikmu",
+    "landing.fine": "Privat secara default · Hanya kamu yang bisa membaca perpustakaanmu",
     "landing.loop.read.t": "Baca",
     "landing.loop.read.d": "Buku fisik atau digital — pilihan tetap milikmu.",
     "landing.loop.capture.t": "Simpan",
@@ -383,16 +383,16 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "landing.loop.rediscover.t": "Temukan kembali",
     "landing.loop.rediscover.d":
       "Cari, buka lagi, dan lihat bagaimana satu ide diam-diam terhubung ke ide lain.",
-    "landing.footer.a": "Knowverse — prototipe",
-    "landing.footer.b": "Data ilustratif saja",
+    "landing.footer.a": "Knowverse",
+    "landing.footer.b": "Perpustakaanmu, privat secara default",
 
     "auth.signup.title": "Buat perpustakaanmu",
     "auth.signin.title": "Selamat datang kembali",
-    "auth.sub": "Hanya prototipe — ini mensimulasikan masuk dengan Google. Tidak ada akun yang dibuat.",
+    "auth.sub": "Masuk untuk membuka perpustakaanmu.",
     "auth.note":
-      "Knowverse memakai Google Sign-in. Masuk tidak otomatis memberi akses ke Google Drive — akses Drive adalah izin terpisah yang harus disetujui.",
-    "auth.signupBtn": "Buat akun dengan Google",
-    "auth.signinBtn": "Lanjutkan dengan Google",
+      "Perpustakaanmu hanya bisa dilihat oleh akunmu. Masuk dengan password, tautan email, atau Google membuka perpustakaan privat yang sama.",
+    "auth.signupBtn": "Buat akun",
+    "auth.signinBtn": "Masuk",
     "auth.hint": "Perpustakaanmu tetap privat secara default.",
     "auth.forgot": "Lupa password?",
     "reset.title": "Atur ulang password",
@@ -459,7 +459,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "book.emptyText": "Simpan bagian pertama yang ingin kamu pertahankan dari buku ini.",
     "book.notFoundTitle": "Buku tidak ditemukan",
     "book.notFoundLink": "Kembali ke Buku Saya",
-    "book.readerSub": "{author} · file tertaut dari Google Drive",
+    "book.readerSub": "{author}",
 
     "quote.badge": "Kutipan #{n}",
     "quote.explanation": "Interpretasimu",
@@ -507,11 +507,11 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "conn.flagOn": "Ditandai — koneksi yang tidak akurat membantu memperbaiki saran",
     "conn.flagOff": "Tanda dihapus",
 
-    "asst.cardTitle": "Tanya tentang pengetahuanmu sendiri",
+    "asst.cardTitle": "Cari di pengetahuanmu sendiri",
     "asst.cardText":
-      "Jawaban berpijak pada kutipan yang kamu simpan dan selalu menampilkan buku serta halamannya. Asisten tidak bisa mengarang kutipan atau sumber.",
+      "Mencari kutipan yang kamu simpan dan menampilkan buku serta halamannya. Pencocokan kata kunci, bukan model bahasa - tidak ada kutipan atau sumber yang dikarang.",
     "asst.greeting":
-      "Tanyakan sesuatu tentang apa yang sudah kamu simpan. Aku membaca buku, kutipan, interpretasi, dan tag milikmu — dan selalu menunjukkan dari mana jawabannya berasal.",
+      "Ketik sebuah frasa, aku cari kutipan yang memuatnya. Hasilnya selalu menampilkan buku, halaman, dan nomor kutipan.",
     "asst.sugg1": "Kendali dan kecemasan",
     "asst.sugg2": "Uang dan rasa cukup",
     "asst.sugg3": "Fokus dan perhatian",
@@ -522,7 +522,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "asst.sugg4.q": "Apa yang sudah kusimpan tentang makna dan penderitaan?",
     "asst.placeholder": "Tanya perpustakaanmu…",
     "asst.send": "Kirim",
-    "asst.grounded": "Berpijak pada catatanmu",
+    "asst.grounded": "Mencari di kutipanmu",
     "asst.inputAria": "Kirim pesan ke asisten AI",
 
     "search.placeholder": "Cari buku, kutipan, tag…",
@@ -565,7 +565,8 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "bf.tabMeta": "Metadata saja",
     "bf.tabFull": "Unggah buku lengkap",
     "bf.isbn": "ISBN (opsional)",
-    "bf.lookupHint": "Pencarian ini simulasi prototipe. Kamu selalu bisa mengisi metadata sendiri.",
+    "bf.lookupHint":
+      "Pencarian mengisi sebanyak yang bisa dari ISBN. Selalu periksa hasilnya sebelum disimpan.",
     "bf.title": "Judul",
     "bf.author": "Penulis",
     "bf.year": "Tahun",
@@ -575,7 +576,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "bf.descPh": "Catatan singkat tentang buku ini…",
     "bf.dropTitle": "Letakkan PDF atau EPUB di sini",
     "bf.dropText": "atau klik untuk memilih file",
-    "bf.fileLinked": "File tertaut (Drive)",
+    "bf.fileLinked": "File tertaut",
     "bf.fileSelected": "File dipilih",
     "bf.privacy":
       "File akan diunggah ke Google Drive / Knowverse / Books di akunmu sendiri. Knowverse hanya menyimpan metadata dan referensi file. File buku lengkap tidak pernah otomatis menjadi publik.",
@@ -589,7 +590,7 @@ export const dictionaries: Record<Lang, Record<string, string>> = {
     "qf.saveBtn": "Simpan kutipan",
     "quotes.tagged": "bertag “{tag}”",
 
-    "reader.hint": "Pembaca prototipe — pilih bagian teks untuk disimpan sebagai Kutipan.",
+    "reader.hint": "Pilih bagian teks untuk disimpan sebagai Kutipan.",
     "reader.intro":
       "Halaman berikut adalah tampilan prototipe. Di produksi, area ini akan menampilkan PDF atau EPUB yang tersimpan di Google Drive milikmu, dan hanya dibuka saat kamu memintanya.",
     "reader.outro":
