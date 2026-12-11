@@ -26,3 +26,5 @@ web/shots/
 # typescript
 *.tsbuildinfo
 .vercel
+
+# codebase-memory MCP index (regenerable local state).codebase-memory/
