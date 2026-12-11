@@ -664,3 +664,34 @@ diturunkan statusnya secara sadar:
   halaman login punya form email, tanpa tombol Google, tanpa tautan signup.
 - `npm run check` bersih.
 
+
+## 11 Dec 2026 - GitHub remote
+
+- Remote: https://github.com/RyuuZev/KNOWVERSE (publik, default branch `main`).
+  Branch lokal `master` di-rename ke `main`.
+- Riwayat digabung dengan commit awal GitHub (`--allow-unrelated-histories`);
+  `LICENSE` dari remote dipertahankan, README lokal (12 KB) dipakai karena
+  remote hanya 11 byte.
+- Sebelum push: pindai secret di seluruh tracked file - tidak ada
+  `.env.local`, anon/service key, atau token. Email pemilik di `PROGRESS.md`
+  duredaksi karena repo publik. `PROGRESS.md` tetap menyimpan ref project
+  (`okprjkgmpvagymbrbzns`) - itu identifier publik, bukan secret.
+- `.codebase-memory/` dikeluarkan dari repo (`git rm --cached` + gitignore):
+  itu index tool yang bisa dibuat ulang, bukan sumber.
+
+### CI
+
+- `.github/workflows/ci.yml` jalan di `main`: `npm ci` -> typecheck ->
+  lint -> prettier -> build, `working-directory: web`, Node 22, env Supabase
+  placeholder. Dua run pertama (`55dca04`, `edb712b`) **success**.
+
+### Auto-deploy: BELUM
+
+- `vercel git connect` gagal: `You need to add a Login Connection to your
+  GitHub account first`. Akun Vercel `tangleroad0101-8066` belum punya
+  login connection GitHub, dan itu hanya bisa lewat OAuth browser di
+  vercel.com/account.
+- Sementara deploy masih manual: dari root repo, `vercel deploy --prod`
+  (root directory project sudah `web`, jadi deploy harus dari root repo,
+  bukan dari `web/`).
+
