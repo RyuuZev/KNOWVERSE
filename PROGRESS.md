@@ -695,3 +695,17 @@ diturunkan statusnya secara sadar:
   (root directory project sudah `web`, jadi deploy harus dari root repo,
   bukan dari `web/`).
 
+### Auto-deploy: TERSAMBUNG (lanjutan)
+
+- Blocker sebelumnya ada dua lapis: (1) login connection GitHub di akun Vercel,
+  (2) Vercel GitHub App belum di-install. Error yang membedakan:
+  `You need to add a Login Connection` vs
+  `To link a GitHub repository, you need to install the GitHub integration first`.
+- `GET /v1/integrations/git-namespaces?provider=github` mengembalikan kosong
+  saat app belum di-install - itu cara cepat memastikan penyebabnya.
+- Setelah user install app (repo KNOWVERSE saja), `vercel git connect` ->
+  `Connected`. Project link: `type=github, org=RyuuZev, repo=KNOWVERSE,
+  productionBranch=main`.
+- Mulai sekarang: `git push` ke `main` -> build + deploy produksi otomatis.
+  `vercel deploy --prod` hanya untuk deploy darurat tanpa commit.
+
