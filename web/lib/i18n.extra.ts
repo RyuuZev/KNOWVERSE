@@ -11,7 +11,8 @@ export const extra: Record<Lang, Record<string, string>> = {
     "auth.or": "or",
     "auth.haveAccount": "Already have an account?",
     "auth.noAccount": "New to Knowverse?",
-    "auth.googleUnavailable": "Google Sign-in is not enabled on this deployment. Use your email and password above.",
+    "auth.googleUnavailable":
+      "Google Sign-in is not enabled on this deployment. Use your email and password above.",
     "auth.notConfigured":
       "Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to web/.env.local, then restart.",
     "auth.error": "Sign-in failed. Please try again.",

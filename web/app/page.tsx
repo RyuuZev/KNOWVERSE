@@ -3,7 +3,7 @@ import { cookies } from "next/headers";
 import { getLang, translator } from "@/lib/lang";
 import { createClient } from "@/lib/supabase/server";
 import { LangSwitch } from "@/components/LangSwitch";
-import { allowSignup } from "@/lib/flags";
+import { allowSignup, googleAuthEnabled } from "@/lib/flags";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 function BrandMark() {
@@ -125,9 +125,11 @@ export default async function LandingPage() {
                   {t("landing.signin")}
                 </Link>
               )}
-              <Link className="btn btn-outline btn-lg" href="/login?mode=signin">
-                {t("landing.signinGoogle")}
-              </Link>
+              {googleAuthEnabled ? (
+                <Link className="btn btn-outline btn-lg" href="/login?mode=signin">
+                  {t("landing.signinGoogle")}
+                </Link>
+              ) : null}
             </>
           )}
         </div>

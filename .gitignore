@@ -25,3 +25,4 @@ web/shots/
 
 # typescript
 *.tsbuildinfo
+.vercel

@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { rateLimit } from "@/lib/ratelimit";
+import { allowSignup, googleAuthEnabled } from "@/lib/flags";
 
 export type AuthState = { error?: string; ok?: string };
 
@@ -36,6 +37,11 @@ export async function signInWithPassword(_prev: AuthState, formData: FormData): 
 }
 
 export async function signUpWithPassword(_prev: AuthState, formData: FormData): Promise<AuthState> {
+  // A hidden form does not disable a server action: the action id ships in the
+  // client bundle, so refuse here too. The real gate is Supabase's
+  // "Allow new users to sign up" setting - this is the second lock.
+  if (!allowSignup) return { error: "Sign-up is closed on this deployment." };
+
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   if (!email || !password) return { error: "Email and password are required." };
@@ -55,6 +61,7 @@ export async function signUpWithPassword(_prev: AuthState, formData: FormData): 
 }
 
 export async function signInWithGoogle(): Promise<void> {
+  if (!googleAuthEnabled) redirect("/login?error=google");
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: "google",

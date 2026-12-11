@@ -14,10 +14,15 @@ const email = `flagcheck${Date.now()}@gmail.com`;
 const password = "Pw-" + Math.random().toString(36).slice(2) + "-Aa1";
 
 const api = (p, opts = {}) =>
-  fetch(URL_ + p, { ...opts, headers: { apikey: KEY, "Content-Type": "application/json", ...(opts.headers || {}) } });
+  fetch(URL_ + p, {
+    ...opts,
+    headers: { apikey: KEY, "Content-Type": "application/json", ...(opts.headers || {}) }
+  });
 
 (async () => {
-  const s = await (await api("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password }) })).json();
+  const s = await (
+    await api("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password }) })
+  ).json();
   if (!s.access_token) throw new Error("signup: " + JSON.stringify(s));
 
   const browser = await chromium.launch();
@@ -35,7 +40,11 @@ const api = (p, opts = {}) =>
   await page.goto(BASE + "/login?mode=signup");
   const heading = await page.locator("h1").innerText();
   const googleBtn = await page.locator("form.auth-google, .auth-google").count();
-  const googleNote = await page.locator(".auth-sub").last().innerText().catch(() => "");
+  const googleNote = await page
+    .locator(".auth-sub")
+    .last()
+    .innerText()
+    .catch(() => "");
   const switchRow = await page.locator(".auth-switch a[href*='mode=']").count();
   console.log("login heading:", heading.trim(), "| google button:", googleBtn, "| switch row:", switchRow);
   console.log("note:", googleNote.replace(/\s+/g, " ").slice(0, 90));
