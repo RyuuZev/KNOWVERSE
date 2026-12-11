@@ -572,3 +572,61 @@ user yang lupa password terkunci permanen. Ini prasyarat rilis, bukan fitur baru
   90 face font terdaftar, `Plus Jakarta Sans` aktif di body dan
   `Source Serif 4` di kutipan, **0 request eksternal**, 0 aset gagal.
 - Akun uji dihapus.
+
+## 11 Dec 2026 - Deploy pertama ke Vercel
+
+### Hosting
+
+- Project Vercel `ryuuzevs-projects/knowverse`, framework Next.js, Node 26.x.
+  **Root Directory = `web`** (app ada di subfolder); deploy dijalankan dari root
+  repo supaya konteks build mencakup `web/`.
+- URL produksi: https://knowverse-seven.vercel.app
+- Env var produksi/preview/development: `NEXT_PUBLIC_SUPABASE_URL`,
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_ALLOW_SIGNUP=0`,
+  `NEXT_PUBLIC_AUTH_GOOGLE=0`.
+- `NEXT_PUBLIC_SITE_URL` dihapus: tidak dipakai kode mana pun. Semua redirect
+  auth dibangun dari `headers()` (`x-forwarded-host`/`x-forwarded-proto`),
+  jadi otomatis benar di domain mana pun. Nilai lama
+  `https://knowverse.vercel.app` bahkan salah domain.
+
+### Flag deploy (`lib/flags.ts`)
+
+- `NEXT_PUBLIC_ALLOW_SIGNUP` menyembunyikan form daftar dan mengganti CTA
+  landing jadi "Sign in"; `NEXT_PUBLIC_AUTH_GOOGLE` menyembunyikan tombol
+  Google dan menampilkan catatan pengganti.
+- `NEXT_PUBLIC_*` di-inline saat **build**, bukan runtime: mengubah env var di
+  Vercel butuh redeploy, bukan sekadar restart.
+- Menyembunyikan form **tidak** mematikan server action - id action ikut
+  terkirim di bundle klien. Karena itu `signUpWithPassword` dan
+  `signInWithGoogle` sekarang menolak sendiri di sisi server.
+
+### Copy produksi
+
+- "Prototype"/"Prototipe", "Data ilustratif saja", "simulates Google Sign-in",
+  "Prototype reader" diganti kalimat sebenarnya (EN + ID).
+- Klaim asisten diturunkan ke fakta: "Keyword matching, not a language model".
+  Label "Grounded in your records" -> "Searching your saved quotes".
+- Rujukan Google Drive dihapus dari copy (Drive belum pernah diimplementasikan).
+- `app/layout.tsx`: `robots: { index: false, follow: false }` - perpustakaan
+  privat tidak boleh masuk indeks mesin pencari.
+
+### Verifikasi
+
+- `scripts/check-flags.js` (build lokal, dua mode): flag off -> 0 tautan
+  signup, heading "Welcome back", 0 tombol Google; flag on -> 2 tautan signup,
+  heading "Create your library". Keduanya: 0 error konsol, login jalan.
+- `scripts/check-deploy.js` terhadap produksi: `/dashboard` anonim ->
+  redirect `/login`; 0 tautan signup; 0 tombol Google; tidak ada kata
+  "prototype"; login + `/books` + `/quotes` jalan; cookie sesi terpasang;
+  0 error konsol.
+- `npm run check` bersih, `npm run build` sukses, akun uji dihapus.
+
+### Blocker yang masih Dashboard-only
+
+- `mailer_autoconfirm` masih `true` dan `disable_signup` masih `false`
+  (dibaca dari `/auth/v1/settings`). Artinya pendaftaran **belum** benar-benar
+  tertutup: anon key ada di bundle browser, jadi siapa pun masih bisa
+  `POST /auth/v1/signup` langsung ke Supabase, melewati UI.
+- `auth_leaked_password_protection` masih WARN.
+- Keduanya hanya bisa dari Dashboard: Authentication -> Sign In / Providers.
+
