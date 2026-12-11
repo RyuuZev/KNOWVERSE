@@ -70,6 +70,10 @@ export function LoginForm({
         </button>
       </form>
 
+      <p className="auth-switch">
+        <a href="/forgot-password">{strings.forgot}</a>
+      </p>
+
       <div className="auth-or">{strings.or}</div>
 
       <form action={signInWithGoogle}>

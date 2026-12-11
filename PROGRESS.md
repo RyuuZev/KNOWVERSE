@@ -465,3 +465,54 @@ npm run dev
     menampilkan "Too many attempts";
   - browser nyata: 0 pelanggaran CSP, font Google tetap termuat, halaman render.
 - `npx tsc --noEmit` bersih, `next build` sukses. Akun uji dihapus.
+
+## 2026-12-11 - Alur lupa password / atur ulang password
+
+### Alasan
+
+Tanpa halaman ini, mematikan `mailer_autoconfirm` + mengaktifkan SMTP membuat
+user yang lupa password terkunci permanen. Ini prasyarat rilis, bukan fitur baru.
+
+### Perubahan
+
+- `app/forgot-password/page.tsx` + `components/ResetForms.tsx`
+  (`ForgotPasswordForm`) + `app/login/reset-actions.ts`
+  (`requestPasswordReset`).
+- `app/reset-password/page.tsx` (`ResetPasswordForm` + `updatePassword`):
+  dipakai setelah tautan pemulihan menukar kode jadi sesi.
+- `app/login/actions.ts` tidak diubah; aksi reset punya file sendiri supaya
+  alur login tidak makin gemuk.
+- Tautan "Lupa password?" di antara form magic link dan tombol Google.
+- `resetPasswordForEmail` dengan `redirectTo=/auth/callback?next=/reset-password`.
+- Balasan selalu sama ("kalau email itu punya akun, tautan dikirim") walau akun
+  tidak ada - mencegah enumerasi email. Error "user not found" ditelan.
+- `updatePassword` memverifikasi sesi dulu; tanpa sesi -> minta tautan baru.
+  Setelah sukses: `signOut()` lalu `/login?reset=done`.
+- `lib/safe-next.ts` + `app/auth/callback/route.ts`: `?next=` hanya menerima
+  path relatif same-site. Menolak `https://`, `//host`, `/\host`,
+  `javascript:`. Sebelumnya `next` dipakai apa adanya -> open redirect.
+- Rate limit: reset 5/15 menit per IP, ganti password 10/jam per IP.
+- i18n EN/ID: `auth.forgot`, `reset.*` (11 kunci).
+
+### Verifikasi
+
+- `scripts/check-reset.js` (produksi `next start`, akun sekali pakai):
+  - link "Forgot your password?" -> `/forgot-password`, judul benar;
+  - submit -> pesan generik tampil (SMTP dev belum ada, jadi email tidak
+    benar-benar terkirim);
+  - `/reset-password` saat login: password diganti -> redirect `/login?reset=done`;
+  - login password baru = 200, password lama = 400;
+  - `/reset-password` tanpa sesi -> `/forgot-password?error=expired`;
+  - `/auth/callback?next=https://example.com` -> `/login?error=callback`;
+  - 0 page error.
+- `lib/safe-next.ts` self-check (`KV_SELFCHECK=1 node --experimental-strip-types
+  lib/safe-next.ts`): 7/7 kasus, termasuk `/\example.com` dan `javascript:`.
+- `npx tsc --noEmit` bersih, `next build` sukses. Akun uji dihapus; `auth.users`
+  kembali 1 (akun asli).
+
+### Masih terblokir
+
+- `mailer_autoconfirm=false`, SMTP, leaked-password protection: hanya bisa dari
+  Dashboard Supabase. Token OAuth MCP hanya punya scope
+  `projects/database/analytics/secrets/edge_functions/environment/storage`;
+  config auth tidak termasuk, dan `auth.config` bukan tabel Postgres.

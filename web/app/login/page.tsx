@@ -7,7 +7,7 @@ import { LoginForm } from "@/components/LoginForm";
 export default async function LoginPage({
   searchParams
 }: {
-  searchParams: Promise<{ mode?: string; error?: string }>;
+  searchParams: Promise<{ mode?: string; error?: string; reset?: string }>;
 }) {
   const lang = await getLang();
   const t = translator(lang);
@@ -38,6 +38,7 @@ export default async function LoginPage({
     signupBtn: t("auth.signupBtn"),
     magicLabel: "Email magic link",
     magicBtn: "Send magic link",
+    forgot: t("auth.forgot"),
     or: "or",
     googleBtn: t("auth.signinBtn"),
     haveAccount: "Already have an account?",
@@ -54,6 +55,7 @@ export default async function LoginPage({
         <span className="brand-name">Knowverse</span>
       </Link>
       {sp.error ? <p className="auth-error">{t("auth.error")}</p> : null}
+      {sp.reset === "done" ? <p className="auth-ok">{t("reset.done")}</p> : null}
       <LoginForm mode={mode} isConfigured={isConfigured} strings={strings} />
       <p className="auth-back">
         <Link className="link-quiet" href="/">
