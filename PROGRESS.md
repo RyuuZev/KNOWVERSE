@@ -657,8 +657,8 @@ diturunkan statusnya secara sadar:
 - `/auth/v1/settings`: `disable_signup = true`.
 - `POST /auth/v1/signup` dengan anon key ->
   `422 {"error_code":"signup_disabled","msg":"Signups not allowed for this instance"}`.
-  Tidak ada akun terbuat (`auth.users` tetap 1 baris,
-  `tangleroad0101@gmail.com`, `confirmed = true`).
+  Tidak ada akun terbuat (`auth.users` tetap 1 baris, akun pemilik,
+  `confirmed = true`).
 - Produksi https://knowverse-seven.vercel.app: `/`, `/login`,
   `/forgot-password` -> 200; `/dashboard` anonim -> 307 ke `/login`;
   halaman login punya form email, tanpa tombol Google, tanpa tautan signup.
