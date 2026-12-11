@@ -630,3 +630,37 @@ user yang lupa password terkunci permanen. Ini prasyarat rilis, bukan fitur baru
 - `auth_leaked_password_protection` masih WARN.
 - Keduanya hanya bisa dari Dashboard: Authentication -> Sign In / Providers.
 
+
+## 11 Dec 2026 - Signup ditutup: produksi siap
+
+### Keputusan cakupan (deployment pribadi, 1 user)
+
+Knowverse dipakai sendiri, bukan rilis publik. Jadi beberapa "blocker" sebelumnya
+diturunkan statusnya secara sadar:
+
+- **Signup ditutup** - satu-satunya pagar yang benar-benar perlu. Alasan:
+  anon key ikut ke browser, jadi siapa pun yang tahu URL bisa memanggil
+  `POST /auth/v1/signup` langsung. RLS menjamin mereka **tidak** bisa membaca
+  data user lain, jadi risikonya bukan kebocoran data melainkan penyalahgunaan
+  resource project (kuota storage/egress/MAU) dan sampah di `auth.users`.
+- **`auth_leaked_password_protection`: DITUNDA.** Hanya relevan kalau ada
+  banyak akun; di sini cuma satu akun milik pemilik password itu sendiri.
+- **`mailer_autoconfirm=false`: DITUNDA.** Tidak ada user baru, jadi tidak ada
+  yang bisa terkunci. `mailer_autoconfirm` masih `true`.
+- **SMTP: DITUNDA tanpa batas.** Jalur pemulihan kalau lupa password adalah
+  Dashboard -> Authentication -> Users -> Reset/Update password. Alur
+  `/forgot-password` di aplikasi tetap ada, tinggal tidak terkirim sampai SMTP
+  diisi (mailer bawaan free tier kuotanya sangat kecil dan rawan spam).
+
+### Verifikasi
+
+- `/auth/v1/settings`: `disable_signup = true`.
+- `POST /auth/v1/signup` dengan anon key ->
+  `422 {"error_code":"signup_disabled","msg":"Signups not allowed for this instance"}`.
+  Tidak ada akun terbuat (`auth.users` tetap 1 baris,
+  `tangleroad0101@gmail.com`, `confirmed = true`).
+- Produksi https://knowverse-seven.vercel.app: `/`, `/login`,
+  `/forgot-password` -> 200; `/dashboard` anonim -> 307 ke `/login`;
+  halaman login punya form email, tanpa tombol Google, tanpa tautan signup.
+- `npm run check` bersih.
+
